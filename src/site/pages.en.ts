@@ -2316,6 +2316,19 @@ export const pages: Page[] = [
     ]
   },
   {
+    "id": "disclosure",
+    "group": "콘텐츠",
+    "title": "Disclosure",
+    "lede": "A disclosure shows one title line and keeps its body folded. Pressing the title unfolds the body. Use it for content that only some readers open, such as the queries or long tables of an appendix. In print, only an open disclosure shows its body.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "Basic and open",
+        "example": "disclosure-basic"
+      }
+    ]
+  },
+  {
     "id": "takeaway",
     "group": "콘텐츠",
     "title": "Takeaway",

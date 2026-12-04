@@ -925,6 +925,17 @@ export const api: Record<string, Section[]> = {
       ],
     },
   ],
+  disclosure: [
+    {
+      type: "api",
+      title: "<Disclosure>",
+      rows: [
+        ["title", "ReactNode", "", "The one title line that always shows."],
+        ["defaultOpen", "boolean", "false", "Starts unfolded."],
+        ["children", "ReactNode", "", "The folded body."],
+      ],
+    },
+  ],
   callout: [
     {
       type: "api",

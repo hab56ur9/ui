@@ -110,6 +110,11 @@
     "danger": "Danger",
     "disabled": "Disabled"
   },
+  "disclosure-basic": {
+    "query": "Query: conversions by day",
+    "definitions": "Definitions",
+    "definitionBody": "A new user is a user who saw this ad for the first time that day."
+  },
   "callout-basic": {
     "note": "Note",
     "newDataArrives": "New data arrives on the hour.",

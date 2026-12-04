@@ -448,6 +448,7 @@
             "Badge",
             "Chip",
             "Callout",
+            "Disclosure",
             "Card",
             "Pager",
             "Toc",
@@ -1510,6 +1511,30 @@
                   "title": {}
                 },
                 "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Disclosure"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "props": {
+                "type": "object",
+                "properties": {
+                  "title": {},
+                  "defaultOpen": {}
+                },
+                "required": [
+                  "title"
+                ],
                 "additionalProperties": false
               }
             }

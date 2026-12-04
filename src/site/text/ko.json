@@ -110,6 +110,11 @@
     "danger": "위험",
     "disabled": "비활성"
   },
+  "disclosure-basic": {
+    "query": "일자별 전환 쿼리",
+    "definitions": "집계 정의",
+    "definitionBody": "새 유저는 그날 이 광고를 처음 본 유저입니다."
+  },
   "callout-basic": {
     "note": "알아 두기",
     "newDataArrives": "새 데이터는 매시 정각에 들어옵니다.",

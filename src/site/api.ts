@@ -925,6 +925,17 @@ export const api: Record<string, Section[]> = {
       ],
     },
   ],
+  disclosure: [
+    {
+      type: "api",
+      title: "<Disclosure>",
+      rows: [
+        ["title", "ReactNode", "", "항상 보이는 제목 한 줄입니다."],
+        ["defaultOpen", "boolean", "false", "처음부터 펼쳐 둡니다."],
+        ["children", "ReactNode", "", "접어 두는 본문입니다."],
+      ],
+    },
+  ],
   callout: [
     {
       type: "api",

@@ -1356,6 +1356,29 @@
       ]
     },
     {
+      "name": "Disclosure",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        },
+        {
+          "name": "defaultOpen",
+          "optional": true,
+          "kind": "boolean",
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
       "name": "Card",
       "props": [
         {

@@ -17,6 +17,7 @@ export { Bullets, Figure, Steps, Takeaway, type BulletItem, type Step } from "./
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge";
 export { Chip, type ChipProps } from "./Chip";
 export { Callout, type CalloutProps } from "./Callout";
+export { Disclosure, type DisclosureProps } from "./Disclosure";
 export { Card, type CardProps } from "./Card";
 export { Pager, Toc, type PagerLink, type PagerProps, type TocItem, type TocProps } from "./navigation";
 export { TextField, type TextFieldProps } from "./TextField";

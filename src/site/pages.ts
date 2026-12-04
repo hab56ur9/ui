@@ -2334,6 +2334,19 @@ export const pages: Page[] = [
     ]
   },
   {
+    "id": "disclosure",
+    "group": "콘텐츠",
+    "title": "접기",
+    "lede": "접기는 제목 한 줄만 보여 주고 본문을 접어 둡니다. 제목을 누르면 본문이 펼쳐집니다. 부록의 쿼리나 긴 표처럼 일부 독자만 보는 내용에 씁니다. 인쇄물에는 펼친 접기만 본문이 나옵니다.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "기본과 펼친 상태",
+        "example": "disclosure-basic"
+      }
+    ]
+  },
+  {
     "id": "takeaway",
     "group": "콘텐츠",
     "title": "결론 한 줄",
