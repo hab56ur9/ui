@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0-alpha.15](https://github.com/hab56ur9/ui/compare/v0.3.0-alpha.14...v0.3.0-alpha.15) (2026-12-04)
+
+
+### Features
+
+* **blocks:** add an analysis report template ([1733a87](https://github.com/hab56ur9/ui/commit/1733a8711ed1ef49cd043415751dcf7f8a362fbe))
+* **disclosure:** add a disclosure that folds its body under a title ([2e8b2e1](https://github.com/hab56ur9/ui/commit/2e8b2e1f8f7d3702668f83bc42041f4565f07517))
+
 ## [0.3.0-alpha.14](https://github.com/hab56ur9/ui/compare/v0.3.0-alpha.13...v0.3.0-alpha.14) (2026-11-21)
 
 
