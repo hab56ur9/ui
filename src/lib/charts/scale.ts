@@ -44,11 +44,13 @@ const wrap = (label: string, room: number, size: number) => {
   return `${head}\n${fit(tail, room, size)}`;
 };
 
+const EDGE_HANG = 1.5;
+
 export function categoryTicks(labels: string[], spacing: number, size: number, lines = 1) {
   const all = labels.map((_, i) => i);
   if (spacing >= size * 3) return { ticks: all, format: (t: number) => (lines > 1 ? wrap : fit)(labels[t] ?? "", spacing - size, size) };
   const widest = Math.max(0, ...labels.map((label) => textWidth(label, size))) + size;
-  const step = Math.max(1, Math.ceil(widest / Math.max(spacing, 1)));
+  const step = Math.max(1, Math.ceil((widest * EDGE_HANG) / Math.max(spacing, 1)));
   return { ticks: all.filter((i) => i % step === 0), format: (t: number) => labels[t] ?? "" };
 }
 
