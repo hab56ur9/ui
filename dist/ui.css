@@ -5812,6 +5812,10 @@ path[data-motion~="draw"] {
   font-size: var(--font-size-display);
 }
 
+.metrics.is-md .stat-value {
+  font-size: var(--font-size-heading);
+}
+
 .metric .stat-delta {
   gap: var(--space-2);
   font-size: var(--font-size-label);

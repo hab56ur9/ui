@@ -869,6 +869,16 @@
           "optional": false,
           "kind": "list",
           "type": "Metric[]"
+        },
+        {
+          "name": "size",
+          "optional": true,
+          "kind": "enum",
+          "values": [
+            "lg",
+            "md"
+          ],
+          "type": "\"lg\" | \"md\" | undefined"
         }
       ]
     },

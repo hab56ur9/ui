@@ -639,7 +639,7 @@ export const api: Record<string, Section[]> = {
         ["<AgendaSlide>", "title · items · current?", "", "목차입니다. `current` 번째 항목을 강조합니다."],
         ["<SectionSlide>", "number? · title · subtitle? · tone", 'tone "dark"', "장 구분입니다."],
         ["<StatementSlide>", "kicker? · statement · detail? · tone", "", "한 문장 메시지입니다."],
-        ["<MetricSlide>", "title · takeaway? · metrics", "", "`metrics`는 `{ label, value, delta?, note? }[]`이고 2~4개를 권합니다. 칸마다 `<Stat>`을 크게 그립니다."],
+        ["<MetricSlide>", "title · takeaway? · metrics · size?", "", "`metrics`는 `{ label, value, delta?, note? }[]`이고 2~4개를 권합니다. 칸마다 `<Stat>`을 크게 그립니다. `size`는 값의 글자 크기이고 기본은 `\"lg\"`입니다. 값이 숫자가 아니라 짧은 문장이면 `\"md\"`를 써서 한 줄에 싣습니다."],
         ["<ChartSlide>", "title · takeaway? · aside? · children", "", "`children`에 차트를 넣습니다. `aside`는 오른쪽 480px 칸입니다."],
         ["<SplitSlide>", "title · takeaway? · left · right · ratio", '"1:1"', '`ratio`는 `"1:1"`, `"2:3"`, `"3:2"` 중 하나입니다.'],
         ["<CompareSlide>", "title · takeaway? · before · after", "", "`before`·`after`는 `{ label, body }`입니다. 오른쪽(`after`)을 강조색 테두리로 표시합니다."],

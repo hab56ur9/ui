@@ -63,14 +63,14 @@ export function StatementSlide({ kicker, statement, detail, tone = "plain", sour
 }
 
 export type Metric = { label: string; value: ReactNode; delta?: DeltaProps & { label?: string }; note?: string };
-export type MetricSlideProps = Common & { title: ReactNode; takeaway?: ReactNode; metrics: Metric[] };
+export type MetricSlideProps = Common & { title: ReactNode; takeaway?: ReactNode; metrics: Metric[]; size?: "lg" | "md" };
 
-export function MetricSlide({ title, takeaway, metrics, source }: MetricSlideProps) {
+export function MetricSlide({ title, takeaway, metrics, size = "lg", source }: MetricSlideProps) {
   return (
     <Slide source={source}>
       <SlideHeader title={title} />
       {takeaway && <Takeaway>{takeaway}</Takeaway>}
-      <div className="metrics" data-count={metrics.length} style={{ gridTemplateColumns: `repeat(${metrics.length}, minmax(0, 1fr))` }}>
+      <div className={`metrics is-${size}`} data-count={metrics.length} style={{ gridTemplateColumns: `repeat(${metrics.length}, minmax(0, 1fr))` }}>
         {metrics.map((metric) => (
           <div className="metric" key={metric.label}>
             <Stat label={metric.label} value={metric.value} delta={metric.delta} note={metric.note} />

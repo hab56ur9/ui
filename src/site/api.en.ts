@@ -639,7 +639,7 @@ export const api: Record<string, Section[]> = {
         ["<AgendaSlide>", "title · items · current?", "", "The agenda. It highlights item number `current`."],
         ["<SectionSlide>", "number? · title · subtitle? · tone", 'tone "dark"', "A section divider."],
         ["<StatementSlide>", "kicker? · statement · detail? · tone", "", "A one-line message."],
-        ["<MetricSlide>", "title · takeaway? · metrics", "", "`metrics` is `{ label, value, delta?, note? }[]`; two to four work best. Each cell draws a large `<Stat>`."],
+        ["<MetricSlide>", "title · takeaway? · metrics · size?", "", "`metrics` is `{ label, value, delta?, note? }[]`; two to four work best. Each cell draws a large `<Stat>`. `size` sets the size of the values and defaults to `\"lg\"`. Use `\"md\"` when a value is a short phrase, not a number, so that it stays on one line."],
         ["<ChartSlide>", "title · takeaway? · aside? · children", "", "Put the chart in `children`. `aside` is a 480px column on the right."],
         ["<SplitSlide>", "title · takeaway? · left · right · ratio", '"1:1"', '`ratio` is `"1:1"`, `"2:3"` or `"3:2"`.'],
         ["<CompareSlide>", "title · takeaway? · before · after", "", "`before` and `after` are `{ label, body }`. The right pane (`after`) gets an accent border."],

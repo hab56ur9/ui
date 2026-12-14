@@ -1145,7 +1145,8 @@
                   "source": {},
                   "title": {},
                   "takeaway": {},
-                  "metrics": {}
+                  "metrics": {},
+                  "size": {}
                 },
                 "required": [
                   "title",
