@@ -1251,6 +1251,23 @@
       ]
     },
     {
+      "name": "Flow",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "kind": "string",
+          "type": "string"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
       "name": "Badge",
       "props": [
         {
@@ -3424,6 +3441,12 @@
           "type": "boolean | undefined"
         },
         {
+          "name": "labels",
+          "optional": true,
+          "kind": "boolean",
+          "type": "boolean | undefined"
+        },
+        {
           "name": "title",
           "optional": true,
           "kind": "string",
@@ -3480,6 +3503,35 @@
           "optional": true,
           "kind": "string",
           "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "Quadrant",
+      "props": [
+        {
+          "name": "title",
+          "optional": false,
+          "kind": "string",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "optional": false,
+          "kind": "object",
+          "type": "QuadrantAxis"
+        },
+        {
+          "name": "y",
+          "optional": false,
+          "kind": "object",
+          "type": "QuadrantAxis"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
         }
       ]
     },
@@ -4337,6 +4389,35 @@
             "short"
           ],
           "type": "\"fill\" | \"short\" | undefined"
+        }
+      ]
+    },
+    {
+      "name": "Level",
+      "props": [
+        {
+          "name": "value",
+          "optional": false,
+          "kind": "number",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "optional": true,
+          "kind": "number",
+          "type": "number | undefined"
+        },
+        {
+          "name": "label",
+          "optional": true,
+          "kind": "node",
+          "type": "ReactNode"
+        },
+        {
+          "name": "color",
+          "optional": true,
+          "kind": "scalar",
+          "type": "Color | undefined"
         }
       ]
     },
@@ -5636,6 +5717,152 @@
           "optional": true,
           "kind": "boolean",
           "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "Flow.Step",
+      "props": [
+        {
+          "name": "label",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        },
+        {
+          "name": "caption",
+          "optional": true,
+          "kind": "node",
+          "type": "ReactNode"
+        },
+        {
+          "name": "icon",
+          "optional": true,
+          "kind": "string",
+          "type": "string | undefined"
+        },
+        {
+          "name": "tone",
+          "optional": true,
+          "kind": "enum",
+          "values": [
+            "critical",
+            "good",
+            "main",
+            "neutral",
+            "warning"
+          ],
+          "type": "FlowTone | undefined"
+        },
+        {
+          "name": "children",
+          "optional": true,
+          "kind": "node",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Flow.Fork",
+      "props": [
+        {
+          "name": "children",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Flow.Branch",
+      "props": [
+        {
+          "name": "ends",
+          "optional": true,
+          "kind": "boolean",
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "children",
+          "optional": false,
+          "kind": "node",
+          "type": "ReactNode"
+        }
+      ]
+    },
+    {
+      "name": "Quadrant.Area",
+      "props": [
+        {
+          "name": "corner",
+          "optional": false,
+          "kind": "enum",
+          "values": [
+            "bottom-left",
+            "bottom-right",
+            "top-left",
+            "top-right"
+          ],
+          "type": "QuadrantCorner"
+        },
+        {
+          "name": "label",
+          "optional": false,
+          "kind": "string",
+          "type": "string"
+        },
+        {
+          "name": "caption",
+          "optional": true,
+          "kind": "string",
+          "type": "string | undefined"
+        },
+        {
+          "name": "color",
+          "optional": true,
+          "kind": "scalar",
+          "type": "Color | undefined"
+        }
+      ]
+    },
+    {
+      "name": "Quadrant.Point",
+      "props": [
+        {
+          "name": "x",
+          "optional": false,
+          "kind": "number",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "optional": false,
+          "kind": "number",
+          "type": "number"
+        },
+        {
+          "name": "label",
+          "optional": false,
+          "kind": "string",
+          "type": "string"
+        },
+        {
+          "name": "caption",
+          "optional": true,
+          "kind": "string",
+          "type": "string | undefined"
+        },
+        {
+          "name": "color",
+          "optional": true,
+          "kind": "scalar",
+          "type": "Color | undefined"
+        },
+        {
+          "name": "icon",
+          "optional": true,
+          "kind": "string",
+          "type": "string | undefined"
         }
       ]
     },

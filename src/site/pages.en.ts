@@ -1796,6 +1796,19 @@ export const pages: Page[] = [
     ]
   },
   {
+    "id": "level",
+    "group": "데이터",
+    "title": "Level",
+    "lede": "A level shows a degree in a few steps, such as low, medium and high, by the number of filled bars. Use it for qualitative comparisons that have no exact number. Its size follows the surrounding text size.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "Basic",
+        "example": "level-basic"
+      }
+    ]
+  },
+  {
     "id": "board",
     "group": "데이터",
     "title": "Widget board",
@@ -2058,6 +2071,11 @@ export const pages: Page[] = [
         "title": "More examples",
         "items": [
           {
+            "title": "Values in cells",
+            "caption": "When cells are large enough, each value is written inside its cell",
+            "example": "heatmap-labels"
+          },
+          {
             "title": "Calendar · brand sequential",
             "caption": "Rest days in gray, distance run in 7 light green steps",
             "example": "heatmap-calendar"
@@ -2104,6 +2122,20 @@ export const pages: Page[] = [
         "avoid": [
           "Exact values must be readable, which calls for a line chart"
         ]
+      }
+    ]
+  },
+  {
+    "id": "quadrant",
+    "group": "데이터",
+    "sub": "차트",
+    "title": "Quadrant",
+    "lede": "A quadrant places items on four areas split by two criteria. Use it to set priorities or to compare where options sit. It fills its parent, so put it in a frame that has a height.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "Effort and impact",
+        "example": "quadrant-basic"
       }
     ]
   },
@@ -2364,6 +2396,38 @@ export const pages: Page[] = [
         "type": "demo",
         "title": "Three steps",
         "example": "steps-basic"
+      }
+    ]
+  },
+  {
+    "id": "flow",
+    "group": "콘텐츠",
+    "title": "Flow",
+    "lede": "A flow connects a process from top to bottom, and can fork into branches that join again. Use it for an investigation that checks hypotheses side by side, for parallel work, or to show an option that was dropped. Its type follows the medium, so it stays readable on slides.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "One line",
+        "example": "flow-basic"
+      },
+      {
+        "type": "demo",
+        "title": "Fork and join",
+        "caption": "A branch that ends does not join; only the remaining branches continue to the next step",
+        "example": "flow-fork"
+      },
+      {
+        "type": "guidelines",
+        "items": [
+          [
+            "Keep a fork to two or three branches, and step names to one line.",
+            "Put long sentences in each branch so the columns end at different heights."
+          ],
+          [
+            "Mark a dropped step with the `critical` tone and the close icon together.",
+            "Tell kept and dropped apart by color alone."
+          ]
+        ]
       }
     ]
   },

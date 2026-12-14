@@ -1814,6 +1814,19 @@ export const pages: Page[] = [
     ]
   },
   {
+    "id": "level",
+    "group": "데이터",
+    "title": "단계 막대",
+    "lede": "단계 막대는 낮음, 중간, 높음처럼 몇 단계로 나뉜 정도를 막대 수로 보여 줍니다. 정확한 수치가 없는 정성 비교에 씁니다. 크기는 둘러싼 글자 크기를 따릅니다.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "기본",
+        "example": "level-basic"
+      }
+    ]
+  },
+  {
     "id": "board",
     "group": "데이터",
     "title": "위젯 보드",
@@ -2076,6 +2089,11 @@ export const pages: Page[] = [
         "title": "더 많은 예시",
         "items": [
           {
+            "title": "칸 안의 값",
+            "caption": "칸이 넉넉하면 값을 칸 안에 적습니다",
+            "example": "heatmap-labels"
+          },
+          {
             "title": "달력 · 브랜드 연속형",
             "caption": "쉰 날은 회색, 달린 거리는 연두 7단계",
             "example": "heatmap-calendar"
@@ -2122,6 +2140,20 @@ export const pages: Page[] = [
         "avoid": [
           "정확한 값을 읽어야 하면 선 차트"
         ]
+      }
+    ]
+  },
+  {
+    "id": "quadrant",
+    "group": "데이터",
+    "sub": "차트",
+    "title": "사분면",
+    "lede": "사분면은 두 기준으로 나눈 네 칸 위에 항목을 놓습니다. 우선순위를 정하거나 선택지의 자리를 비교할 때 씁니다. 부모의 크기를 채우므로 높이가 있는 틀 안에 둡니다.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "노력과 효과",
+        "example": "quadrant-basic"
       }
     ]
   },
@@ -2382,6 +2414,38 @@ export const pages: Page[] = [
         "type": "demo",
         "title": "세 단계",
         "example": "steps-basic"
+      }
+    ]
+  },
+  {
+    "id": "flow",
+    "group": "콘텐츠",
+    "title": "갈래 흐름",
+    "lede": "갈래 흐름은 과정을 위에서 아래로 잇고, 중간에 여러 갈래로 갈랐다가 다시 합칩니다. 가설을 나눠 확인하는 조사, 나란히 하는 작업, 버린 선택지를 보여 줄 때 씁니다. 글자 크기가 매체를 따르므로 슬라이드에서도 그대로 읽힙니다.",
+    "sections": [
+      {
+        "type": "demo",
+        "title": "한 줄",
+        "example": "flow-basic"
+      },
+      {
+        "type": "demo",
+        "title": "갈래와 합류",
+        "caption": "끝난 갈래는 합류하지 않고, 남은 갈래만 다음 단계로 이어집니다",
+        "example": "flow-fork"
+      },
+      {
+        "type": "guidelines",
+        "items": [
+          [
+            "갈래는 둘이나 셋으로 두고, 단계 이름은 한 줄로 씁니다.",
+            "갈래마다 긴 문장을 넣어 칸마다 줄 수가 달라지게 둡니다."
+          ],
+          [
+            "버린 단계는 `critical` 색과 닫기 아이콘을 함께 씁니다.",
+            "색만으로 채택과 버림을 가릅니다."
+          ]
+        ]
       }
     ]
   },

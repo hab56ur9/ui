@@ -1262,10 +1262,72 @@
     "doneCommand": "npm run restart",
     "doneMeta": "Admin · 09:12",
     "deniedTitle": "A builder asks to delete a branch",
-    "deniedCommand": "git branch -D feature/old-layout && git push origin --delete feature/old-layout feature/old-sidebar feature/old-header && rm -rf ./build/\u202ehs.tpircs",
+    "deniedCommand": "git branch -D feature/old-layout && git push origin --delete feature/old-layout feature/old-sidebar feature/old-header && rm -rf ./build/‮hs.tpircs",
     "deniedMeta": "Admin · 08:47"
   },
   "emoji-picker-basic": {
     "title": "Reactions on the message"
+  },
+  "flow-basic": {
+    "label": "Release steps",
+    "build": "Build",
+    "buildNote": "Runs on every commit.",
+    "test": "Test",
+    "testNote": "Unit and integration tests pass.",
+    "review": "Review",
+    "reviewNote": "At least one person approves.",
+    "deploy": "Deploy",
+    "deployNote": "Only an approved build ships."
+  },
+  "flow-fork": {
+    "label": "Finding the cause of slow responses",
+    "alert": "Slow response alert",
+    "alertNote": "p95 is three times the usual.",
+    "deployGuess": "Hypothesis: a recent deploy",
+    "dropped": "Dropped",
+    "deployCheck": "Nothing was deployed in the last day.",
+    "trafficGuess": "Hypothesis: a traffic spike",
+    "kept": "Kept",
+    "trafficCheck": "Requests tripled.",
+    "fix": "Add servers",
+    "fixNote": "Double the instances.",
+    "resolved": "Delay resolved"
+  },
+  "level-basic": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "Four of five"
+  },
+  "quadrant-basic": {
+    "title": "Priorities of improvement tasks",
+    "effort": "Effort",
+    "little": "Little",
+    "much": "Much",
+    "impact": "Impact",
+    "small": "Small",
+    "large": "Large",
+    "now": "Do now",
+    "nowNote": "Little effort, large impact",
+    "plan": "Plan",
+    "planNote": "Much effort, large impact",
+    "spare": "Do when free",
+    "spareNote": "Little effort, small impact",
+    "skip": "Skip",
+    "skipNote": "Much effort, small impact",
+    "cache": "Add a cache",
+    "migrate": "Move the storage",
+    "copy": "Fix the help text"
+  },
+  "heatmap-labels": {
+    "rows": [
+      "Billing",
+      "Shipping",
+      "Account"
+    ],
+    "columns": [
+      "Chat",
+      "Mail",
+      "Phone"
+    ]
   }
 }

@@ -515,6 +515,7 @@
             "TokenTable",
             "Meter",
             "ProgressBar",
+            "Level",
             "Lane",
             "ProjectCards",
             "ProjectHeader",
@@ -2686,6 +2687,7 @@
                   "labelEvery": {},
                   "ramp": {},
                   "zeroIsEmpty": {},
+                  "labels": {},
                   "title": {}
                 },
                 "required": [
@@ -3263,6 +3265,32 @@
                 },
                 "required": [
                   "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Level"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "props": {
+                "type": "object",
+                "properties": {
+                  "value": {},
+                  "max": {},
+                  "label": {},
+                  "color": {}
+                },
+                "required": [
                   "value"
                 ],
                 "additionalProperties": false

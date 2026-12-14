@@ -193,6 +193,17 @@
   stroke-width: 1.5px;
 }
 
+.chart-cell-chip {
+  fill: var(--color-bg-surface);
+  pointer-events: none;
+}
+
+.chart svg text.chart-cell-label {
+  fill: var(--color-fg-default);
+  font-weight: var(--font-weight-semibold);
+  pointer-events: none;
+}
+
 .chart-scale {
   display: flex;
   align-items: center;
@@ -506,6 +517,34 @@
 
 .meter + .meter {
   margin-top: var(--space-4);
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  vertical-align: middle;
+}
+
+.level-bars {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 0.2em;
+  height: 1.2em;
+}
+
+.level-bar {
+  width: 0.4em;
+  height: calc(100% * var(--level-step));
+  border-radius: var(--radius-indicator);
+  background: var(--color-border-strong);
+  opacity: 0.45;
+}
+
+.level-bar.is-on {
+  background: var(--level-tone, var(--color-main-default));
+  opacity: 1;
 }
 
 .diagram {
@@ -869,4 +908,169 @@
   stroke-width: var(--chart-stroke-hairline);
   stroke-dasharray: 2 2;
   pointer-events: none;
+}
+
+.quadrant {
+  --quadrant-axis: calc(var(--font-size-label) * 2.2);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--quadrant-axis) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--quadrant-axis);
+  margin: 0;
+}
+
+.quadrant-plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--chart-gap);
+  border-bottom: var(--border-width-strong) solid var(--color-border-strong);
+  border-left: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+.quadrant-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-fg-muted);
+  font-size: var(--font-size-label);
+  white-space: nowrap;
+}
+
+.quadrant-axis > strong {
+  color: var(--color-fg-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.quadrant-axis.is-x {
+  grid-column: 2;
+  padding-inline: var(--space-2);
+}
+
+.quadrant-axis.is-y {
+  padding-inline: var(--space-2);
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  rotate: 180deg;
+}
+
+.quadrant-plot::before,
+.quadrant-plot::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--font-size-label) * 0.5);
+  height: calc(var(--font-size-label) * 0.5);
+  border-top: var(--border-width-strong) solid var(--color-border-strong);
+  border-right: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+.quadrant-plot::before {
+  top: 0;
+  left: calc(-1 * var(--border-width-strong) / 2);
+  translate: -50% 0;
+  rotate: -45deg;
+}
+
+.quadrant-plot::after {
+  right: 0;
+  bottom: calc(-1 * var(--border-width-strong) / 2);
+  translate: 0 50%;
+  rotate: 45deg;
+}
+
+.quadrant-area {
+  --quadrant-tone: var(--color-fg-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--layout-stack);
+  border-radius: var(--radius-mark);
+  background: color-mix(in oklab, var(--quadrant-tone) 10%, transparent);
+}
+
+.quadrant-area.is-top-left {
+  grid-area: 1 / 1;
+}
+
+.quadrant-area.is-top-right {
+  grid-area: 1 / 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.quadrant-area.is-bottom-left {
+  grid-area: 2 / 1;
+  justify-content: flex-end;
+}
+
+.quadrant-area.is-bottom-right {
+  grid-area: 2 / 2;
+  align-items: flex-end;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.quadrant-area-label {
+  color: color-mix(in oklab, var(--quadrant-tone) 70%, var(--color-fg-default));
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.quadrant-area-caption {
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-label);
+}
+
+.quadrant-point {
+  --quadrant-tone: var(--color-main-default);
+  --quadrant-dot: calc(var(--font-size-label) * 1.6);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  translate: calc(-1 * var(--quadrant-dot) / 2) 50%;
+}
+
+.quadrant-point.is-before {
+  flex-direction: row-reverse;
+  translate: calc(-100% + var(--quadrant-dot) / 2) 50%;
+}
+
+.quadrant-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--quadrant-dot);
+  height: var(--quadrant-dot);
+  border: var(--border-width-strong) solid var(--color-bg-surface);
+  border-radius: 50%;
+  background: var(--quadrant-tone);
+  color: var(--color-fg-on-fill);
+}
+
+.quadrant-dot > .icon {
+  width: calc(var(--quadrant-dot) * 0.55);
+  height: calc(var(--quadrant-dot) * 0.55);
+}
+
+.quadrant-tag {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body);
+  white-space: nowrap;
+}
+
+.quadrant-tag > span {
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-caption);
 }

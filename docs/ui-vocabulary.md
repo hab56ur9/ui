@@ -205,6 +205,9 @@ Data display patterns differ by how many items share the same fields.
 | Split pane | Panes side by side or stacked, resized by dragging the handle between them | Yes: `SplitPane`, `ResizeHandle` |
 | Profile header | One person at the top of a profile: avatar, name and short details; the member layout adds presence, role, status, actions and facts | Yes: `ProfileHeader` |
 | Image preview | One attached image shown whole within a size limit, opening the original on press | Yes: `ImagePreview` |
+| Level indicator | A degree shown in a few discrete steps, such as low, medium and high | Yes: `Level` |
+| Quadrant chart | Items placed on four areas that two criteria split | Yes: `Quadrant` |
+| Branching flow | A process from top to bottom whose steps fork into branches and join again | Yes: `Flow` |
 
 ## Navigation
 

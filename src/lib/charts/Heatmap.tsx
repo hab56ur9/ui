@@ -13,6 +13,7 @@ export type HeatmapProps<C> = {
   labelEvery?: number;
   ramp?: "sequential" | "sequential-main";
   zeroIsEmpty?: boolean;
+  labels?: boolean;
   title?: string;
 };
 
@@ -52,7 +53,7 @@ export function Heatmap<C>(props: HeatmapProps<C>) {
   );
 }
 
-function HeatmapPlot<C>({ rows, columns, values, format, labelEvery, title, fillOf, width, height, node }: HeatmapProps<C> & { fillOf: (v: number) => string; width: number; height: number; node: HTMLDivElement | null }) {
+function HeatmapPlot<C>({ rows, columns, values, format, labelEvery, labels = false, zeroIsEmpty = false, title, fillOf, width, height, node }: HeatmapProps<C> & { fillOf: (v: number) => string; width: number; height: number; node: HTMLDivElement | null }) {
   const motion = useMotion();
   const svg = useRef<SVGSVGElement>(null);
   const [cursor, setCursor] = useState<[number, number] | null>(null);
@@ -119,6 +120,24 @@ function HeatmapPlot<C>({ rows, columns, values, format, labelEvery, title, fill
             ),
           ),
         )}
+        {labels &&
+          values.map((row, r) =>
+            row.map((v, c) => {
+              if (v === null || !Number.isFinite(v) || (zeroIsEmpty && v === 0)) return null;
+              const text = format.value(v);
+              const chip = { width: textWidth(text, size) + size * 1.2, height: size * 1.8 };
+              const center = { x: margin.left + cw * (c + 0.5), y: margin.top + ch * (r + 0.5) };
+              if (chip.width > cw - gap || chip.height > ch - gap) return null;
+              return (
+                <g key={`label-${r}-${c}`}>
+                  <rect className="chart-cell-chip" x={center.x - chip.width / 2} y={center.y - chip.height / 2} width={chip.width} height={chip.height} rx={chip.height / 2} />
+                  <text className="chart-cell-label" x={center.x} y={center.y} textAnchor="middle" dominantBaseline="central">
+                    {text}
+                  </text>
+                </g>
+              );
+            }),
+          )}
         <rect
           className="chart-overlay"
           x={margin.left}

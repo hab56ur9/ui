@@ -1396,6 +1396,188 @@ button.chip-label:hover {
   }
 }
 
+.flow,
+.flow-branch {
+  --flow-marker: calc(var(--font-size-label) * 2);
+  --flow-gap: var(--layout-gap);
+  --flow-rail: var(--border-width-strong);
+  --flow-center: calc(var(--flow-marker) / 2 - var(--flow-rail) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--flow-marker) minmax(0, 1fr);
+  gap: var(--layout-stack);
+  align-items: start;
+}
+
+.flow-step::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--flow-marker) / 2);
+  bottom: calc(-1 * var(--flow-gap));
+  left: var(--flow-center);
+  border-left: var(--flow-rail) solid var(--color-border-strong);
+}
+
+.flow > .flow-step:last-child::before,
+.flow-branch.is-ended > .flow-step:last-child::before,
+.flow > .flow-fork:last-child .flow-branch > .flow-step:last-child::before {
+  display: none;
+}
+
+.flow-branch > .flow-step:last-child {
+  flex: 1;
+}
+
+.flow-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--flow-marker);
+  height: var(--flow-marker);
+  border: var(--flow-rail) solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-fg-secondary);
+}
+
+.flow-marker > .icon {
+  width: calc(var(--flow-marker) * 0.5);
+  height: calc(var(--flow-marker) * 0.5);
+}
+
+.flow-step.is-tone-main > .flow-marker {
+  border-color: var(--color-main-fill);
+  background: var(--color-main-fill);
+  color: var(--color-main-on);
+}
+
+.flow-step.is-tone-good > .flow-marker {
+  border-color: var(--color-status-good);
+  color: var(--color-status-good);
+}
+
+.flow-step.is-tone-warning > .flow-marker {
+  border-color: var(--color-status-warning);
+  color: var(--color-status-warning);
+}
+
+.flow-step.is-tone-critical > .flow-marker {
+  border-color: var(--color-status-critical);
+  color: var(--color-status-critical);
+}
+
+.flow-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--flow-marker);
+}
+
+.flow-label {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.flow-caption {
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-label);
+}
+
+.flow-step.is-tone-critical .flow-label {
+  color: var(--color-fg-secondary);
+}
+
+.flow-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.flow-fork {
+  position: relative;
+}
+
+.flow-fork::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--flow-center);
+  height: var(--flow-gap);
+  border-left: var(--flow-rail) solid var(--color-border-strong);
+}
+
+.flow-branches {
+  --flow-column: calc((100% - (var(--flow-branches) - 1) * var(--flow-gap)) / var(--flow-branches) + var(--flow-gap));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--flow-branches), minmax(0, 1fr));
+  column-gap: var(--flow-gap);
+}
+
+.flow-branches::before,
+.flow-branches::after {
+  content: "";
+  position: absolute;
+  left: var(--flow-center);
+  border-top: var(--flow-rail) solid var(--color-border-strong);
+}
+
+.flow-branches::before {
+  top: 0;
+  right: calc(100% - var(--flow-split) * var(--flow-column) - var(--flow-center) - var(--flow-rail));
+}
+
+.flow-branches::after {
+  bottom: 0;
+  right: calc(100% - var(--flow-join) * var(--flow-column) - var(--flow-center) - var(--flow-rail));
+}
+
+.flow-branch {
+  position: relative;
+  padding-block: var(--flow-gap);
+}
+
+.flow-branch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--flow-center);
+  height: var(--flow-gap);
+  border-left: var(--flow-rail) solid var(--color-border-strong);
+}
+
+.flow > .flow-fork:first-child .flow-branch {
+  padding-top: 0;
+}
+
+.flow > .flow-fork:last-child .flow-branch {
+  padding-bottom: 0;
+}
+
+.flow > .flow-fork:first-child > .flow-branches::before,
+.flow > .flow-fork:first-child .flow-branch::before,
+.flow > .flow-fork:last-child > .flow-branches::after,
+.flow > .flow-fork:last-child::after,
+.flow-fork.is-open > .flow-branches::after,
+.flow-fork.is-open::after {
+  display: none;
+}
+
 .figure {
   display: flex;
   flex-direction: column;

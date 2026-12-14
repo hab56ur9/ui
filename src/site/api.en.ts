@@ -326,7 +326,86 @@ export const api: Record<string, Section[]> = {
         ["labelEvery", "number", "Auto", "The column label interval."],
         ["ramp", '"sequential" | "sequential-main"', '"sequential"', "The token set for the color steps."],
         ["zeroIsEmpty", "boolean", "false", "Treats 0 as 'none' and paints it gray."],
+        ["labels", "boolean", "false", "Writes each value inside its cell when the cell is large enough."],
         ["title", "string", "", "The chart name for screen readers."],
+      ],
+    },
+  ],
+  flow: [
+    {
+      type: "api",
+      title: "<Flow>",
+      rows: [
+        ["label", "string", "required", "The name of the flow for screen readers."],
+        ["children", "Flow.Step | Flow.Fork", "", "The step and fork tags."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Flow.Step>",
+      rows: [
+        ["label", "ReactNode", "required", "The step name."],
+        ["caption", "ReactNode", "", "A supporting line under the name."],
+        ["icon", "IconName", "", "The icon drawn inside the marker."],
+        ["tone", '"neutral" | "main" | "good" | "warning" | "critical"', '"neutral"', "The marker color. Use `main` for the start and the end, `good` for a kept step and `critical` for a dropped one, and pair a status tone with an icon."],
+        ["children", "ReactNode", "", "Components placed under the caption, such as a badge."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Flow.Fork>",
+      rows: [["children", "Flow.Branch", "", "The branch tags, laid side by side. As the first item of a flow, a fork joins several starts into one."]],
+    },
+    {
+      type: "api",
+      title: "<Flow.Branch>",
+      rows: [
+        ["ends", "boolean", "false", "The branch stops here and does not join."],
+        ["children", "Flow.Step", "", "The steps inside the branch."],
+      ],
+    },
+  ],
+  level: [
+    {
+      type: "api",
+      title: "<Level>",
+      rows: [
+        ["value", "number", "required", "The number of filled bars."],
+        ["max", "number", "3", "The total number of bars."],
+        ["label", "ReactNode", "", "The name beside the bars. A string also names the level for screen readers."],
+        ["color", COLOR, "main color", COLOR_NOTE],
+      ],
+    },
+  ],
+  quadrant: [
+    {
+      type: "api",
+      title: "<Quadrant>",
+      rows: [
+        ["title", "string", "required", "The name for screen readers."],
+        ["x · y", "{ label, low, high }", "required", "The name of the horizontal and the vertical axis, with the names of its low and high ends."],
+        ["children", "Quadrant.Area | Quadrant.Point", "", "The area and point tags."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Quadrant.Area>",
+      rows: [
+        ["corner", '"top-left" | "top-right" | "bottom-left" | "bottom-right"', "required", "Where the area sits."],
+        ["label", "string", "required", "The area name."],
+        ["caption", "string", "", "One line under the area name."],
+        ["color", COLOR, "gray", "The light background of the area."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Quadrant.Point>",
+      rows: [
+        ["x · y", "number", "required", "The position from 0 to 1. 0 is the low end and 1 the high end."],
+        ["label", "string", "required", "The item name."],
+        ["caption", "string", "", "One line under the name."],
+        ["color", COLOR, "main color", "The color of the dot."],
+        ["icon", "IconName", "", "The icon drawn inside the dot."],
       ],
     },
   ],

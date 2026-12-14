@@ -326,7 +326,86 @@ export const api: Record<string, Section[]> = {
         ["labelEvery", "number", "자동", "열 라벨 간격입니다."],
         ["ramp", '"sequential" | "sequential-main"', '"sequential"', "색 단계 토큰 묶음입니다."],
         ["zeroIsEmpty", "boolean", "false", "0을 '없음'으로 보고 회색으로 칠합니다."],
+        ["labels", "boolean", "false", "칸이 넉넉하면 값을 칸 안에 적습니다."],
         ["title", "string", "", "스크린리더용 차트 이름입니다."],
+      ],
+    },
+  ],
+  flow: [
+    {
+      type: "api",
+      title: "<Flow>",
+      rows: [
+        ["label", "string", "필수", "스크린리더용 흐름 이름입니다."],
+        ["children", "Flow.Step | Flow.Fork", "", "단계와 갈래 태그입니다."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Flow.Step>",
+      rows: [
+        ["label", "ReactNode", "필수", "단계 이름입니다."],
+        ["caption", "ReactNode", "", "이름 아래 보조 문장입니다."],
+        ["icon", "IconName", "", "표식 안에 그리는 아이콘입니다."],
+        ["tone", '"neutral" | "main" | "good" | "warning" | "critical"', '"neutral"', "표식의 색입니다. 시작과 끝은 `main`, 채택은 `good`, 버림은 `critical`을 쓰고, 상태 색에는 아이콘을 함께 씁니다."],
+        ["children", "ReactNode", "", "보조 문장 아래에 놓는 배지 같은 컴포넌트입니다."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Flow.Fork>",
+      rows: [["children", "Flow.Branch", "", "나란히 놓이는 갈래 태그입니다. 흐름의 첫 자리에 오면 여러 시작이 하나로 합쳐집니다."]],
+    },
+    {
+      type: "api",
+      title: "<Flow.Branch>",
+      rows: [
+        ["ends", "boolean", "false", "갈래가 여기서 끝나 합류하지 않습니다."],
+        ["children", "Flow.Step", "", "갈래 안의 단계입니다."],
+      ],
+    },
+  ],
+  level: [
+    {
+      type: "api",
+      title: "<Level>",
+      rows: [
+        ["value", "number", "필수", "채운 막대 수입니다."],
+        ["max", "number", "3", "전체 막대 수입니다."],
+        ["label", "ReactNode", "", "막대 옆 이름입니다. 문자열이면 스크린리더 이름으로도 씁니다."],
+        ["color", COLOR, "메인 색", COLOR_NOTE],
+      ],
+    },
+  ],
+  quadrant: [
+    {
+      type: "api",
+      title: "<Quadrant>",
+      rows: [
+        ["title", "string", "필수", "스크린리더용 이름입니다."],
+        ["x · y", "{ label, low, high }", "필수", "가로축과 세로축의 이름, 낮은 쪽 이름, 높은 쪽 이름입니다."],
+        ["children", "Quadrant.Area | Quadrant.Point", "", "칸과 항목 태그입니다."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Quadrant.Area>",
+      rows: [
+        ["corner", '"top-left" | "top-right" | "bottom-left" | "bottom-right"', "필수", "칸의 자리입니다."],
+        ["label", "string", "필수", "칸 이름입니다."],
+        ["caption", "string", "", "칸 이름 아래 한 줄입니다."],
+        ["color", COLOR, "회색", "칸의 옅은 바탕색입니다."],
+      ],
+    },
+    {
+      type: "api",
+      title: "<Quadrant.Point>",
+      rows: [
+        ["x · y", "number", "필수", "0에서 1 사이의 자리입니다. 0은 낮은 쪽, 1은 높은 쪽입니다."],
+        ["label", "string", "필수", "항목 이름입니다."],
+        ["caption", "string", "", "이름 아래 한 줄입니다."],
+        ["color", COLOR, "메인 색", "점의 색입니다."],
+        ["icon", "IconName", "", "점 안에 그리는 아이콘입니다."],
       ],
     },
   ],

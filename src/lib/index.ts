@@ -14,6 +14,7 @@ export { ChangeLog, Cons, Option, Options, Pros, RequirementTable, type Change, 
 export { Deck, Slide, SlideFooter, SlideHeader, type DeckProps, type SlideHeaderProps, type SlideProps, type SlideTone } from "./slides/Deck";
 export { AgendaSlide, ChartSlide, ClosingSlide, CompareSlide, MetricSlide, QuoteSlide, SectionSlide, SplitSlide, StatementSlide, TableSlide, TimelineSlide, TitleSlide, type AgendaSlideProps, type ChartSlideProps, type ClosingSlideProps, type ComparePane, type CompareSlideProps, type Metric, type MetricSlideProps, type Milestone, type QuoteSlideProps, type SectionSlideProps, type SplitSlideProps, type StatementSlideProps, type TableSlideProps, type TimelineSlideProps, type TitleSlideProps } from "./slides/layouts";
 export { Bullets, Figure, Steps, Takeaway, type BulletItem, type Step } from "./content";
+export { Flow, type FlowBranchProps, type FlowForkProps, type FlowProps, type FlowStepProps, type FlowTone } from "./Flow";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge";
 export { Chip, type ChipProps } from "./Chip";
 export { Callout, type CalloutProps } from "./Callout";
@@ -53,6 +54,7 @@ export { BarChart, type BarChartProps } from "./charts/BarChart";
 export { Heatmap, type HeatmapProps } from "./charts/Heatmap";
 export { Sparkline, type SparklineProps } from "./charts/Sparkline";
 export { Timeline, type TimelineLane, type TimelineProps, type TimelineSegment } from "./charts/Timeline";
+export { Quadrant, type QuadrantAreaProps, type QuadrantAxis, type QuadrantCorner, type QuadrantPointProps, type QuadrantProps } from "./charts/Quadrant";
 export { Diagram, type DiagramArrowProps, type DiagramFlow, type DiagramGroupProps, type DiagramMotion, type DiagramNodeProps, type DiagramProps } from "./diagram/Diagram";
 export { Infographic, type InfographicPanelProps, type InfographicProps } from "./diagram/Infographic";
 export { ActionList, Modal, Sheet, type ActionListItem, type ActionListProps, type DialogAction, type DialogProps } from "./overlay/Dialog";
@@ -66,6 +68,7 @@ export { Toast, UIProvider, useConfirm, useToast, type UIProviderProps, type Con
 export { Anatomy, Article, ArticleSection, Brand, CardGrid, CopyCode, ErrorBoundary, Example, Guidelines, Paragraphs, PropsTable, RichText, Row, TextList, TokenTable, useCopy, type ArticleProps, type ArticleSectionProps, type ExampleFile, type ExampleProps, type ExampleVariant, type PropsTableProps, type TokenRow } from "./article";
 export { Meter, type MeterProps, type MeterStatus } from "./Meter";
 export { ProgressBar, type ProgressBarProps } from "./ProgressBar";
+export { Level, type LevelProps } from "./Level";
 export { Lane, ProjectCards, ProjectHeader, type LaneProps, type ProjectCardItem, type ProjectCardsProps, type ProjectHeaderProps } from "./Projects";
 export { ResizeHandle, SplitPane, type ResizeHandleProps, type SplitPaneProps } from "./SplitPane";
 export { ChatMessage, ChatPane, Composer, DayDivider, Faces, Mention, MessageLog, PresenceAvatar, SystemNote, TypingIndicator, type ChatMessageProps, type ChatReaction, type ComposerChip, type ComposerProps, type Face, type MentionCandidate, type MessageAction, type Presence, type PresenceAvatarProps, type SystemNoteProps, type ThreadReplies } from "./chat";
