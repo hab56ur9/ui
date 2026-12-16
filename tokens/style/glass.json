@@ -15,7 +15,8 @@
       "backdrop": { "$value": "blur(24px) saturate(180%)" }
     },
     "chrome": {
-      "bar": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "bar": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "lights": { "$type": "dimension", "$value": { "value": 28, "unit": "px" } },
       "inset": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
       "radius": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
       "divider": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
