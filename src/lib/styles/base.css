@@ -376,21 +376,36 @@ p {
   height: 100%;
 }
 
-.widget.is-static > .widget-body:has(> .tabs > .tabs-panel > .tabs-page > .chat-pane) {
+.widget.is-static:not(.is-fit) > .widget-body:has(> .tabs) {
   contain: size;
 }
 
-.widget-body > .tabs:has(> .tabs-panel > .tabs-page > .chat-pane) {
+.widget-body > .tabs {
   height: 100%;
 }
 
-.tabs-panel:has(> .tabs-page > .chat-pane) {
+.widget-body > .tabs > .tabs-panel {
   flex: 1;
   min-height: 0;
+  overflow: auto;
 }
 
-.tabs-page:has(> .chat-pane) {
+.widget-body > .tabs > .tabs-panel > .tabs-page {
   height: 100%;
+}
+
+.widget-body > .code-block,
+.tabs-page > .code-block {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.widget-body > .code-block > pre,
+.tabs-page > .code-block > pre {
+  flex: 1;
+  min-height: 0;
 }
 
 .widget.is-plain .widget-body:has(> .chart, > .stack > * > .chart) {
