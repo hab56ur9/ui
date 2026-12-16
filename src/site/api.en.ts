@@ -952,7 +952,7 @@ export const api: Record<string, Section[]> = {
         ["items", "{ id, label, icon?, badge?, disabled?, content? }[]", "", "The tabs. When items have `content`, the selected one renders below."],
         ["value · defaultValue", "string", "first enabled tab", "The selected tab (controlled) and the initial tab (uncontrolled)."],
         ["onChange", "(id: string) => void", "", "Called with the id when another tab is picked."],
-        ["variant", "\"line\" | \"pill\"", "\"line\"", "Underline or pill."],
+        ["variant", "\"line\" | \"pill\" | \"dots\"", "\"line\"", "Underline, pill, or dots under the panel. A sideways swipe on the panel moves to the next tab."],
         ["fill", "boolean", "false", "Tabs share the full width."],
         ["orientation", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "A row or a vertical list; vertical moves with ↑ and ↓."],
         ["label", "string", "", "The tab group's name for screen readers."],

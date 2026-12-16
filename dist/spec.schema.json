@@ -4247,6 +4247,13 @@
         "content": {
           "$ref": "#/$defs/content"
         },
+        "tabsVariant": {
+          "enum": [
+            "pill",
+            "line",
+            "dots"
+          ]
+        },
         "tabs": {
           "type": "array",
           "minItems": 1,

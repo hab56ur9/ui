@@ -2855,10 +2855,11 @@
           "optional": true,
           "kind": "enum",
           "values": [
+            "dots",
             "line",
             "pill"
           ],
-          "type": "\"line\" | \"pill\" | undefined"
+          "type": "\"dots\" | \"line\" | \"pill\" | undefined"
         },
         {
           "name": "fill",
