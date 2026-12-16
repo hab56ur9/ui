@@ -185,5 +185,14 @@
   "material": {
     "surface-opacity": { "$type": "number", "$value": 1 },
     "backdrop": { "$description": "backdrop-filter for floating surfaces; none keeps them opaque.", "$value": "none" }
+  },
+  "chrome": {
+    "$description": "Window chrome around app content: the title bar and the side panels of a desktop shell.",
+    "inset": { "$type": "dimension", "$description": "Gap between a side panel and the window edge; above 0 the panel floats.", "$value": { "value": 0, "unit": "px" } },
+    "radius": { "$type": "dimension", "$description": "Corner radius of a floating side panel.", "$value": { "value": 0, "unit": "px" } },
+    "divider": { "$type": "dimension", "$description": "Width of the lines between the title bar, side panels and content.", "$value": { "value": 1, "unit": "px" } },
+    "outline": { "$type": "dimension", "$description": "Width of the outline around a floating side panel.", "$value": { "value": 0, "unit": "px" } },
+    "bar-tint": { "$type": "number", "$description": "How far the title bar moves from the content color toward the subtle background, from 0 to 1.", "$value": 1 },
+    "side-lift": { "$type": "number", "$description": "How far a side panel moves from the content color toward the raised background, from 0 to 1.", "$value": 0 }
   }
 }

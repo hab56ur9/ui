@@ -7619,7 +7619,7 @@ h3.doc-heading::before {
 .desktop.has-status { grid-template-rows: var(--desktop-bar) minmax(0, 1fr) var(--desktop-status); }
 .desktop.is-viewport { position: fixed; inset: 0; }
 .desktop.is-window { height: min(900px, calc(100vh - 180px)); min-height: 680px; border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-sheet); box-shadow: var(--elevation-overlay); }
-.desktop-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); padding: 0 var(--space-3); background: var(--color-bg-subtle); border-bottom: var(--border-width-default) solid var(--color-border-default); font-size: var(--font-size-caption); -webkit-app-region: drag; user-select: none; }
+.desktop-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); padding: 0 var(--space-3); background: color-mix(in oklab, var(--color-bg-subtle) calc(var(--chrome-bar-tint) * 100%), var(--color-bg-surface)); border-bottom: var(--chrome-divider) solid var(--color-border-default); font-size: var(--font-size-caption); -webkit-app-region: drag; user-select: none; }
 .desktop-bar button, .desktop-bar input, .desktop-bar a { -webkit-app-region: no-drag; }
 .desktop.is-viewport .desktop-bar { padding-left: 80px; }
 .desktop-lights { display: flex; gap: 8px; }
@@ -7633,15 +7633,15 @@ h3.doc-heading::before {
 .desktop-search kbd { margin-left: auto; font-family: var(--font-family-mono); font-size: 11px; }
 .desktop-bar-end { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-2); }
 .desktop-body { display: grid; min-height: 0; position: relative; }
-.desktop-rail { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-2) 0; background: var(--color-bg-subtle); border-right: var(--border-width-default) solid var(--color-border-default); }
+.desktop-rail { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-2) 0; background: color-mix(in oklab, var(--color-bg-subtle) calc(var(--chrome-bar-tint) * 100%), var(--color-bg-surface)); border-right: var(--chrome-divider) solid var(--color-border-default); }
 .desktop-rail-gap { flex: 1; }
 .desktop-rail button { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--radius-control); background: none; color: var(--color-fg-muted); cursor: pointer; }
 .desktop-rail button:hover { color: var(--color-fg-default); }
 .desktop-rail button[aria-current="page"] { background: var(--color-main-subtle); color: var(--color-main-default); }
 .desktop-rail .presence-dot { position: absolute; top: 6px; right: 6px; }
 .desktop-side, .desktop-inspector { min-height: 0; overflow: auto; background: var(--color-bg-surface); }
-.desktop-side { border-right: var(--border-width-default) solid var(--color-border-default); }
-.desktop-inspector { border-left: var(--border-width-default) solid var(--color-border-default); }
+.desktop-side { margin: 0 0 var(--chrome-inset) var(--chrome-inset); padding: var(--chrome-inset); border: var(--chrome-outline) solid var(--color-border-default); border-right-width: max(var(--chrome-divider), var(--chrome-outline)); border-radius: var(--chrome-radius); background: color-mix(in oklab, color-mix(in oklab, var(--color-bg-raised) calc(var(--chrome-side-lift) * 100%), var(--color-bg-surface)) calc(var(--material-surface-opacity) * 100%), transparent); backdrop-filter: var(--material-backdrop); }
+.desktop-inspector { border-left: var(--chrome-divider) solid var(--color-border-default); }
 .desktop-main { min-width: 0; min-height: 0; display: grid; }
 .desktop-overlay { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; display: grid; }
 .desktop-overlay.is-modal { inset: 0; place-items: center; padding: var(--space-6); background: color-mix(in oklab, black 50%, transparent); backdrop-filter: blur(3px); }

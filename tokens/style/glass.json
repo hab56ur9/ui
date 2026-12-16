@@ -1,0 +1,32 @@
+{
+  "$description": "Style glass: translucent blurred material, capsule controls, a floating side panel and a title bar that blends into the content, after Liquid Glass.",
+  "label": { "ko": "글래스", "en": "Glass" },
+  "tokens": {
+    "radius": {
+      "$type": "dimension",
+      "control": { "$value": { "value": 999, "unit": "px" } },
+      "card": { "$value": { "value": 18, "unit": "px" } },
+      "mark": { "$value": { "value": 6, "unit": "px" } },
+      "sheet": { "$value": { "value": 26, "unit": "px" } },
+      "indicator": { "$value": { "value": 999, "unit": "px" } }
+    },
+    "material": {
+      "surface-opacity": { "$type": "number", "$value": 0.72 },
+      "backdrop": { "$value": "blur(24px) saturate(180%)" }
+    },
+    "chrome": {
+      "inset": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+      "radius": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "divider": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "outline": { "$type": "dimension", "$value": { "value": 1, "unit": "px" } },
+      "bar-tint": { "$type": "number", "$value": 0 },
+      "side-lift": { "$type": "number", "$value": 1 }
+    },
+    "motion": {
+      "easing": {
+        "$type": "cubicBezier",
+        "enter": { "$value": [0.32, 1.28, 0.6, 1] }
+      }
+    }
+  }
+}

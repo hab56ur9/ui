@@ -3,7 +3,7 @@ declare const brand: unique symbol;
 export type Theme = { readonly [brand]: true };
 
 type Preset = "lime" | "sky" | "blue" | "mono";
-type Style = "minimal" | "expressive" | "brutal";
+type Style = "minimal" | "expressive" | "brutal" | "glass";
 type Look = { preset: Preset; style: Style };
 
 const looks = new WeakMap<Theme, Look>();
@@ -19,6 +19,7 @@ const family = (preset: Preset) =>
     minimal: theme(preset, "minimal"),
     expressive: theme(preset, "expressive"),
     brutal: theme(preset, "brutal"),
+    glass: theme(preset, "glass"),
   });
 
 export const themes = Object.freeze({

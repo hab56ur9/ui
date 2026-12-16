@@ -42,6 +42,7 @@ A style file may override these global tokens. Components read only these names 
 | Focus | `focus-ring.width`, `focus-ring.offset` | 2, 2 px |
 | Depth | `elevation.card`, `elevation.lifted`, `elevation.overlay` | Soft shadows tinted by the theme |
 | Material | `material.surface-opacity`, `material.backdrop` | 1 (opaque), none |
+| Chrome | `chrome.inset`, `chrome.radius`, `chrome.divider`, `chrome.outline`, `chrome.bar-tint`, `chrome.side-lift` | 0, 0, 1, 0 px; tint 1, lift 0 (a docked side panel under a subtle title bar) |
 | Motion | `motion.duration.fast/base/slow`, `motion.easing.standard/enter/exit`, `motion.stagger`, `motion.intensity` | 120, 200, 280 ms; standard curves; 30 ms between staggered items; intensity 0.5 (expressive 1, brutal 0) |
 
 Material applies to floating surfaces only: menus, the floating tab bar, the theme picker panel, chart tooltips, the markdown menu, dialogs and toasts.
@@ -87,7 +88,7 @@ Each common language splits differently between tokens and components.
 | Material 3 Expressive | Large radii and the overshooting entrance (`expressive`), strong color through a preset | Shape-morphing buttons and loaders, floating toolbars |
 | Neo-brutalism | Square corners, thick borders, hard offset shadows (`brutal`) | Bordered buttons if wanted; buttons use fills by default |
 | Glassmorphism | Translucent floating surfaces and backdrop blur through `material.*` | Background imagery that makes the blur visible; a contrast check on every surface |
-| Liquid Glass | The glass base through `material.*` | Refraction, light that follows motion, shrinking bars and melting transitions |
+| Liquid Glass | The glass base through `material.*`, capsule controls and a floating side panel over a title bar that blends into the content (`glass`) | Refraction, light that follows motion, shrinking bars and melting transitions |
 
 ## Limits
 

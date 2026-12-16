@@ -240,7 +240,7 @@ export function specSchema(components) {
   };
 }
 
-const THEMES = ["lime", "sky", "mono"].flatMap((preset) => ["minimal", "expressive", "brutal"].map((style) => `${preset}.${style}`));
+const THEMES = ["lime", "sky", "blue", "mono"].flatMap((preset) => ["minimal", "expressive", "brutal", "glass"].map((style) => `${preset}.${style}`));
 const FRAME = ["themes", "AppShell", "Page", "WidgetGrid", "Widget", "Button", "Icon", "Modal", "Sheet", "Pager", "Fragment", "useToast", "useState", "useEffect", "render", "h"];
 const quote = (value) => JSON.stringify(value);
 const keyOf = (key) => (/^[A-Za-z_$][\w$]*$/.test(key) ? key : quote(key));

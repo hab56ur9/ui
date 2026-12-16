@@ -31,12 +31,19 @@
             "lime.minimal",
             "lime.expressive",
             "lime.brutal",
+            "lime.glass",
             "sky.minimal",
             "sky.expressive",
             "sky.brutal",
+            "sky.glass",
+            "blue.minimal",
+            "blue.expressive",
+            "blue.brutal",
+            "blue.glass",
             "mono.minimal",
             "mono.expressive",
-            "mono.brutal"
+            "mono.brutal",
+            "mono.glass"
           ]
         },
         "density": {
