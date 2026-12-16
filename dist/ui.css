@@ -75,6 +75,29 @@ p {
   font-size: var(--font-size-title);
 }
 
+[data-density="compact"] .tabs {
+  gap: var(--space-2);
+}
+
+[data-density="compact"] .chat-log {
+  padding: var(--space-2) 0;
+}
+
+[data-density="compact"] .chat-message {
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+}
+
+[data-density="compact"] .chat-composer {
+  margin: 0 var(--space-2) var(--space-2);
+  padding: var(--space-2);
+}
+
+[data-density="compact"] .data-table th,
+[data-density="compact"] .data-table td {
+  padding: var(--space-1) var(--space-2);
+}
+
 .page {
   width: 100%;
   max-width: 1600px;
@@ -330,6 +353,19 @@ p {
 
 .widget-body > .chat-log {
   height: 100%;
+}
+
+.widget.is-static > .widget-body:has(> .tabs > .tabs-panel > .chat-pane) {
+  contain: size;
+}
+
+.widget-body > .tabs:has(> .tabs-panel > .chat-pane) {
+  height: 100%;
+}
+
+.tabs-panel:has(> .chat-pane) {
+  flex: 1;
+  min-height: 0;
 }
 
 .widget.is-plain .widget-body:has(> .chart, > .stack > * > .chart) {
@@ -7644,7 +7680,7 @@ h3.doc-heading::before {
 .desktop-rail button[aria-current="page"] { background: var(--color-main-subtle); color: var(--color-main-default); }
 .desktop-rail .presence-dot { position: absolute; top: 6px; right: 6px; }
 .desktop-side, .desktop-inspector { min-height: 0; overflow: auto; background: var(--color-bg-surface); }
-.desktop-side { margin: 0 0 var(--chrome-inset) var(--chrome-inset); padding: var(--chrome-inset); border: var(--chrome-outline) solid var(--color-border-default); border-right-width: max(var(--chrome-divider), var(--chrome-outline)); border-radius: var(--chrome-radius); background: color-mix(in oklab, color-mix(in oklab, var(--color-bg-raised) calc(var(--chrome-side-lift) * 100%), var(--color-bg-surface)) calc(var(--material-surface-opacity) * 100%), transparent); backdrop-filter: var(--material-backdrop); }
+.desktop-side { margin: var(--chrome-inset) 0 var(--chrome-inset) var(--chrome-inset); padding: var(--chrome-inset); border: var(--chrome-outline) solid var(--color-border-default); border-right-width: max(var(--chrome-divider), var(--chrome-outline)); border-radius: var(--chrome-radius); background: color-mix(in oklab, color-mix(in oklab, var(--color-bg-raised) calc(var(--chrome-side-lift) * 100%), var(--color-bg-surface)) calc(var(--material-surface-opacity) * 100%), transparent); backdrop-filter: var(--material-backdrop); }
 .desktop-inspector { border-left: var(--chrome-divider) solid var(--color-border-default); }
 .desktop-main { min-width: 0; min-height: 0; display: grid; }
 .desktop-overlay { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; display: grid; }

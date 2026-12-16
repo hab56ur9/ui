@@ -52,7 +52,7 @@
   --radius-indicator: 999px;
   --material-surface-opacity: 0.72;
   --material-backdrop: blur(24px) saturate(180%);
-  --chrome-inset: 8px;
+  --chrome-inset: 12px;
   --chrome-radius: 16px;
   --chrome-divider: 0px;
   --chrome-outline: 1px;

@@ -75,6 +75,29 @@ p {
   font-size: var(--font-size-title);
 }
 
+[data-density="compact"] .tabs {
+  gap: var(--space-2);
+}
+
+[data-density="compact"] .chat-log {
+  padding: var(--space-2) 0;
+}
+
+[data-density="compact"] .chat-message {
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+}
+
+[data-density="compact"] .chat-composer {
+  margin: 0 var(--space-2) var(--space-2);
+  padding: var(--space-2);
+}
+
+[data-density="compact"] .data-table th,
+[data-density="compact"] .data-table td {
+  padding: var(--space-1) var(--space-2);
+}
+
 .page {
   width: 100%;
   max-width: 1600px;
@@ -330,6 +353,19 @@ p {
 
 .widget-body > .chat-log {
   height: 100%;
+}
+
+.widget.is-static > .widget-body:has(> .tabs > .tabs-panel > .chat-pane) {
+  contain: size;
+}
+
+.widget-body > .tabs:has(> .tabs-panel > .chat-pane) {
+  height: 100%;
+}
+
+.tabs-panel:has(> .chat-pane) {
+  flex: 1;
+  min-height: 0;
 }
 
 .widget.is-plain .widget-body:has(> .chart, > .stack > * > .chart) {
