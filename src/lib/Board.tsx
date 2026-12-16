@@ -114,12 +114,12 @@ export type BoardProps = {
   children?: ReactNode;
 };
 
-export type WidgetProps = Omit<WidgetSpec, "render"> & { frame?: "card" | "plain" | "none"; children: ReactNode };
+export type WidgetProps = Omit<WidgetSpec, "render"> & { frame?: "card" | "plain" | "none"; fit?: boolean; children: ReactNode };
 
-export function Widget({ id, title, subtitle, w, h, frame = "card", children }: WidgetProps) {
+export function Widget({ id, title, subtitle, w, h, frame = "card", fit = false, children }: WidgetProps) {
   const motion = useMotion();
   return (
-    <section className={`widget is-static is-${frame}`} data-id={id} data-short={h === 1 || undefined} data-motion={motion ? "enter" : undefined} style={{ "--w": w, "--h": h } as CSSProperties}>
+    <section className={`widget is-static is-${frame}${fit ? " is-fit" : ""}`} data-id={id} data-short={(h === 1 && !fit) || undefined} data-motion={motion ? "enter" : undefined} style={{ "--w": w, "--h": h } as CSSProperties}>
       {title && (
         <header className="widget-head">
           <div className="widget-titles">

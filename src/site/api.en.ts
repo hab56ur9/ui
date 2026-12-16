@@ -252,6 +252,7 @@ export const api: Record<string, Section[]> = {
         ["subtitle", "ReactNode", "", "Supporting text next to the title."],
         ["w · h", "number", "", "The initial size, in columns (1–12) and rows."],
         ["minW · minH · maxH", "number", "2 · 2 · 10", "The resize range."],
+        ["fit", "boolean", "false", "Outside a board, sizes the height to the content instead of the row count. Other widgets in the same row follow that height."],
         ["children", "ReactNode", "", "The body. Charts, stat cards and tables go in as they are."],
         ["table", "() => DataTableProps", "", "When present, a `Table` button appears and shows the same data in a `<DataTable>`."],
       ],

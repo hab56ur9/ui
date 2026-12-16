@@ -252,6 +252,7 @@ export const api: Record<string, Section[]> = {
         ["subtitle", "ReactNode", "", "제목 옆 보조 문구입니다."],
         ["w · h", "number", "", "처음 크기입니다. 열(1~12)과 행 단위입니다."],
         ["minW · minH · maxH", "number", "2 · 2 · 10", "크기 조절 범위입니다."],
+        ["fit", "boolean", "false", "보드 밖에서 높이를 행 수 대신 내용에 맞춥니다. 같은 행의 다른 위젯도 그 높이를 따릅니다."],
         ["children", "ReactNode", "", "본문입니다. 차트, 숫자 카드, 표를 그대로 넣습니다."],
         ["table", "() => DataTableProps", "", "있으면 `표` 버튼이 생기고, 같은 데이터를 `<DataTable>`로 보여 줍니다."],
       ],
