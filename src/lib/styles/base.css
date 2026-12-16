@@ -65,6 +65,10 @@ p {
   --layout-stack: var(--layout-compact-stack);
   --widget-header: var(--widget-compact-header);
   --widget-row: var(--widget-compact-row);
+  --font-size-caption: var(--font-size-compact-caption);
+  --font-size-label: var(--font-size-compact-label);
+  --font-size-body: var(--font-size-compact-body);
+  --font-size-title: var(--font-size-compact-title);
 }
 
 [data-density="compact"] .page-title {

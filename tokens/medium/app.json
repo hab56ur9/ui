@@ -44,6 +44,33 @@
           "value": 48,
           "unit": "px"
         }
+      },
+      "compact": {
+        "$description": "Smaller type for data-density=\"compact\", so a dense tool screen shows more text per screen.",
+        "caption": {
+          "$value": {
+            "value": 10,
+            "unit": "px"
+          }
+        },
+        "label": {
+          "$value": {
+            "value": 11,
+            "unit": "px"
+          }
+        },
+        "body": {
+          "$value": {
+            "value": 12,
+            "unit": "px"
+          }
+        },
+        "title": {
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          }
+        }
       }
     }
   },

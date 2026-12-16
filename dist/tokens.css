@@ -1073,6 +1073,10 @@
   --font-size-heading: 22px;
   --font-size-stat: 24px;
   --font-size-display: 48px;
+  --font-size-compact-caption: 10px;
+  --font-size-compact-label: 11px;
+  --font-size-compact-body: 12px;
+  --font-size-compact-title: 14px;
   --line-height-body: 1.45;
   --line-height-tight: 1.2;
   --layout-inset: var(--space-4);
@@ -1319,6 +1323,10 @@
   --font-size-heading: 32px;
   --font-size-stat: 28px;
   --font-size-display: 56px;
+  --font-size-compact-caption: 13px;
+  --font-size-compact-label: 14px;
+  --font-size-compact-body: 16px;
+  --font-size-compact-title: 20px;
   --line-height-body: 1.65;
   --line-height-tight: 1.25;
   --layout-inset: var(--space-6);
@@ -1345,6 +1353,10 @@
   --font-size-heading: 56px;
   --font-size-stat: 48px;
   --font-size-display: 112px;
+  --font-size-compact-caption: 18px;
+  --font-size-compact-label: 20px;
+  --font-size-compact-body: 24px;
+  --font-size-compact-title: 32px;
   --line-height-body: 1.35;
   --line-height-tight: 1.1;
   --layout-inset: var(--space-10);
