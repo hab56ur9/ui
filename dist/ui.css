@@ -2332,6 +2332,25 @@ button.chip-label:hover {
   background: var(--color-main-subtle);
 }
 
+.tabs.is-pill .tabs-tab + .tabs-tab {
+  position: relative;
+}
+
+.tabs.is-pill .tabs-tab + .tabs-tab::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: calc((var(--space-1) + var(--border-width-segment)) / -2);
+  width: var(--border-width-segment);
+  height: 50%;
+  background: var(--color-border-strong);
+}
+
+.tabs.is-pill .tabs-tab[aria-selected="true"]::before,
+.tabs.is-pill .tabs-tab[aria-selected="true"] + .tabs-tab::before {
+  display: none;
+}
+
 .tabs.is-fill .tabs-tab {
   flex: 1;
   min-width: max-content;

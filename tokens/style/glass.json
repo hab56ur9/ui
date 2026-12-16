@@ -10,6 +10,10 @@
       "sheet": { "$value": { "value": 26, "unit": "px" } },
       "indicator": { "$value": { "value": 999, "unit": "px" } }
     },
+    "border-width": {
+      "$type": "dimension",
+      "segment": { "$value": { "value": 1, "unit": "px" } }
+    },
     "material": {
       "surface-opacity": { "$type": "number", "$value": 0.72 },
       "backdrop": { "$value": "blur(24px) saturate(180%)" }

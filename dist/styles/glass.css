@@ -6,6 +6,7 @@
   --radius-mark: 6px;
   --radius-sheet: 26px;
   --radius-indicator: 999px;
+  --border-width-segment: 1px;
   --material-surface-opacity: 0.72;
   --material-backdrop: blur(24px) saturate(180%);
   --chrome-bar: 0px;

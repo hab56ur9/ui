@@ -104,3 +104,29 @@ test("the check rejects an unknown widget height and screen layout", () => {
   assert.ok(errorsOf((spec) => (spec.screens.channel.widgets[0].h = "rest")).some((error) => error.startsWith("screens.channel.widgets.0.h:")));
   assert.ok(errorsOf((spec) => (spec.screens.channel.layout = "bleed")).some((error) => error.startsWith("screens.channel.layout:")));
 });
+
+test("a widget with tabs passes the check and builds pill tabs in place of content", () => {
+  const spec = desk();
+  const widget = spec.screens.channel.widgets[0];
+  delete widget.content;
+  widget.tabs = [
+    { id: "today", label: "Today", content: { type: "Stat", props: { value: 7 } } },
+    { id: "week", label: "Week", icon: "calendar", content: { type: "Stat", props: { value: 31 } } },
+  ];
+  assert.deepEqual(checkSpec(spec, components), []);
+  const html = buildHtml(spec, { module: "/ui/dist/ui.js" });
+  assert.match(html, /h\(Tabs, \{\s+label: "Count",\s+variant: "pill",\s+defaultValue: "today",/);
+});
+
+test("the check rejects a widget with both content and tabs, and repeated tab ids", () => {
+  const both = errorsOf((spec) => {
+    spec.screens.channel.widgets[0].tabs = [{ id: "a", label: "A", content: { type: "Stat", props: { value: 1 } } }];
+  });
+  assert.ok(both.some((error) => error.includes("content") && error.includes("tabs")));
+  const repeated = errorsOf((spec) => {
+    const widget = spec.screens.channel.widgets[0];
+    delete widget.content;
+    widget.tabs = ["a", "a"].map((id) => ({ id, label: id, content: { type: "Stat", props: { value: 1 } } }));
+  });
+  assert.ok(repeated.some((error) => error.includes("repeats a")));
+});

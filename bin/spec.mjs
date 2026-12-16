@@ -96,7 +96,20 @@ export function checkSpec(spec, components, icons) {
       if (!(Number.isInteger(widget.w) && widget.w >= 1 && widget.w <= 12)) fail(`${at}.w`, "must be 1–12 columns");
       if (!(widget.h === "auto" || widget.h === "fill" || (Number.isInteger(widget.h) && widget.h >= 1))) fail(`${at}.h`, "must be a whole number of rows, \"auto\" or \"fill\"");
       if (widget.action !== undefined) checkAction(`${at}.action`, widget.action);
-      checkValue(`${at}.content`, widget.content);
+      if (widget.tabs === undefined) checkValue(`${at}.content`, widget.content);
+      else if (widget.content !== undefined) fail(`${at}.content`, "goes inside tabs when a widget has tabs");
+      else if (!Array.isArray(widget.tabs) || widget.tabs.length === 0) fail(`${at}.tabs`, "must list at least one tab");
+      else {
+        const tabIds = new Set();
+        for (const [j, tab] of widget.tabs.entries()) {
+          const tabAt = `${at}.tabs.${j}`;
+          if (typeof tab?.id !== "string" || typeof tab.label !== "string") fail(tabAt, "needs an id and a label");
+          else if (tabIds.has(tab.id)) fail(`${tabAt}.id`, `repeats ${tab.id}`);
+          tabIds.add(tab?.id);
+          if (tab?.icon !== undefined) checkIcon(`${tabAt}.icon`, tab.icon);
+          checkValue(`${tabAt}.content`, tab?.content);
+        }
+      }
     }
   }
   const frame = isObject(spec.frame) ? spec.frame : {};
@@ -176,7 +189,8 @@ export function specSchema(components) {
   };
   const widget = {
     type: "object",
-    required: ["id", "w", "h", "description", "content"],
+    required: ["id", "w", "h", "description"],
+    oneOf: [{ required: ["content"] }, { required: ["tabs"] }],
     properties: {
       id: { type: "string" },
       title: { type: "string" },
@@ -187,6 +201,11 @@ export function specSchema(components) {
       description: text,
       action: { $ref: "#/$defs/action" },
       content: { $ref: "#/$defs/content" },
+      tabs: {
+        type: "array",
+        minItems: 1,
+        items: { type: "object", required: ["id", "label", "content"], properties: { id: { type: "string" }, label: { type: "string" }, icon: { type: "string" }, content: { $ref: "#/$defs/content" } }, additionalProperties: false },
+      },
     },
     additionalProperties: false,
   };
@@ -296,10 +315,12 @@ export function buildHtml(spec, { module, lang = "en" }) {
   const buttons = (items = []) =>
     items.map((button) => `h(Button, { variant: ${quote(button.variant ?? "secondary")}, onClick: () => act(${quote(button.action)}) }, ${quote(button.label)})`);
   const screens = Object.entries(spec.screens).map(([id, screen]) => {
+    const bodyOf = (widget) =>
+      widget.tabs ? { type: "Tabs", props: { label: widget.title ?? widget.id, variant: "pill", defaultValue: widget.tabs[0].id, items: widget.tabs } } : widget.content;
     const widgetOf = (widget) => {
       const head = { id: widget.id, title: widget.title ?? "", ...(widget.subtitle && { subtitle: widget.subtitle }), w: widget.w, h: typeof widget.h === "number" ? widget.h : 1, ...(widget.frame && { frame: widget.frame }), ...(widget.h === "auto" && { fit: true }) };
       const press = widget.action ? `,\n  h("button", { type: "button", "data-press": "", "aria-label": ${quote(widget.title ?? widget.id)}, style: ${PRESS}, onClick: () => act(${quote(widget.action)}) })` : "";
-      return `h(Widget, { ${Object.entries(head).map(([key, value]) => `${key}: ${quote(value)}`).join(", ")} },\n  ${indent(content(widget.content), 1)}${press},\n)`;
+      return `h(Widget, { ${Object.entries(head).map(([key, value]) => `${key}: ${quote(value)}`).join(", ")} },\n  ${indent(content(bodyOf(widget)), 1)}${press},\n)`;
     };
     const widgets = (screen.widgets ?? []).map(widgetOf);
     if (screen.layout === "article") {

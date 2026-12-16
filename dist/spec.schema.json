@@ -4187,8 +4187,19 @@
         "id",
         "w",
         "h",
-        "description",
-        "content"
+        "description"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "content"
+          ]
+        },
+        {
+          "required": [
+            "tabs"
+          ]
+        }
       ],
       "properties": {
         "id": {
@@ -4235,6 +4246,33 @@
         },
         "content": {
           "$ref": "#/$defs/content"
+        },
+        "tabs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "content"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "content": {
+                "$ref": "#/$defs/content"
+              }
+            },
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false

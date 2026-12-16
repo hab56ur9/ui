@@ -1051,6 +1051,7 @@
   --border-width-default: 1px;
   --border-width-strong: 2px;
   --border-width-accent: 3px;
+  --border-width-segment: 0px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --ring-inset: 2px;
