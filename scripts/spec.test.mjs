@@ -115,7 +115,7 @@ test("a widget with tabs passes the check and builds pill tabs in place of conte
   ];
   assert.deepEqual(checkSpec(spec, components), []);
   const html = buildHtml(spec, { module: "/ui/dist/ui.js" });
-  assert.match(html, /h\(Tabs, \{\s+label: "Count",\s+variant: "pill",\s+defaultValue: "today",/);
+  assert.match(html, /h\(Tabs, \{\s+label: "Count",\s+variant: "pill",\s+defaultValue: "today",\s+dots: true,/);
 });
 
 test("the check rejects a widget with both content and tabs, and repeated tab ids", () => {

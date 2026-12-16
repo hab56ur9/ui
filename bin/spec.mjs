@@ -318,7 +318,7 @@ export function buildHtml(spec, { module, lang = "en" }) {
     items.map((button) => `h(Button, { variant: ${quote(button.variant ?? "secondary")}, onClick: () => act(${quote(button.action)}) }, ${quote(button.label)})`);
   const screens = Object.entries(spec.screens).map(([id, screen]) => {
     const bodyOf = (widget) =>
-      widget.tabs ? { type: "Tabs", props: { label: widget.title ?? widget.id, variant: widget.tabsVariant ?? "pill", defaultValue: widget.tabs[0].id, items: widget.tabs } } : widget.content;
+      widget.tabs ? { type: "Tabs", props: { label: widget.title ?? widget.id, variant: widget.tabsVariant ?? "pill", defaultValue: widget.tabs[0].id, dots: true, items: widget.tabs } } : widget.content;
     const widgetOf = (widget) => {
       const head = { id: widget.id, title: widget.title ?? "", ...(widget.subtitle && { subtitle: widget.subtitle }), w: widget.w, h: typeof widget.h === "number" ? widget.h : 1, ...(widget.frame && { frame: widget.frame }), ...(widget.h === "auto" && { fit: true }) };
       const press = widget.action ? `,\n  h("button", { type: "button", "data-press": "", "aria-label": ${quote(widget.title ?? widget.id)}, style: ${PRESS}, onClick: () => act(${quote(widget.action)}) })` : "";

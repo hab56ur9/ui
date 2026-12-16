@@ -5,7 +5,7 @@ import { Icon, type IconName } from "./Icon";
 import { reach } from "./reach";
 
 export type TabItem = { id: string; label: string; icon?: IconName; badge?: string | number; disabled?: boolean; content?: ReactNode };
-export type TabsProps = { items: TabItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; variant?: "line" | "pill" | "dots"; fill?: boolean; orientation?: "horizontal" | "vertical"; label?: string };
+export type TabsProps = { items: TabItem[]; value?: string; defaultValue?: string; onChange?: (id: string) => void; variant?: "line" | "pill" | "dots"; fill?: boolean; orientation?: "horizontal" | "vertical"; label?: string; dots?: boolean };
 
 const SWIPE = 48;
 
@@ -26,7 +26,7 @@ const STEP: Record<string, (index: number, count: number) => number> = {
   End: (_, count) => count - 1,
 };
 
-export function Tabs({ items, value, defaultValue, onChange, variant = "line", fill = false, orientation = "horizontal", label }: TabsProps) {
+export function Tabs({ items, value, defaultValue, onChange, variant = "line", fill = false, orientation = "horizontal", label, dots = false }: TabsProps) {
   const base = useId();
   const list = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue ?? items.find((item) => !item.disabled)?.id);
@@ -147,7 +147,7 @@ export function Tabs({ items, value, defaultValue, onChange, variant = "line", f
   };
 
   return (
-    <div className={`tabs is-${variant} is-${orientation}${fill ? " is-fill" : ""}`}>
+    <div className={`tabs is-${variant} is-${orientation}${fill ? " is-fill" : ""}${items.length < 2 ? " is-single" : ""}`}>
       <div ref={list} className={`tabs-list${clip.start ? " is-clip-start" : ""}${clip.end ? " is-clip-end" : ""}`} role="tablist" aria-label={label} aria-orientation={orientation} onKeyDown={onKeyDown}>
         {items.map((item) => {
           const active = item.id === selected;
@@ -174,6 +174,13 @@ export function Tabs({ items, value, defaultValue, onChange, variant = "line", f
           <div key={selected} className="tabs-page" data-entered={entered}>
             {current?.content}
           </div>
+        </div>
+      )}
+      {dots && variant !== "dots" && items.length > 1 && (
+        <div className="tabs-dots" aria-hidden="true">
+          {items.map((item) => (
+            <button key={item.id} type="button" className="tabs-dot" aria-current={item.id === selected || undefined} title={item.label} tabIndex={-1} disabled={item.disabled} onClick={() => select(item.id)} />
+          ))}
         </div>
       )}
     </div>

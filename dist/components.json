@@ -2882,6 +2882,12 @@
           "optional": true,
           "kind": "string",
           "type": "string | undefined"
+        },
+        {
+          "name": "dots",
+          "optional": true,
+          "kind": "boolean",
+          "type": "boolean | undefined"
         }
       ]
     },

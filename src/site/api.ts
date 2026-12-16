@@ -953,6 +953,7 @@ export const api: Record<string, Section[]> = {
         ["value · defaultValue", "string", "첫 번째 켜진 탭", "현재 탭(제어)과 처음 탭(비제어)입니다."],
         ["onChange", "(id: string) => void", "", "다른 탭을 고르면 그 id를 받습니다."],
         ["variant", "\"line\" | \"pill\" | \"dots\"", "\"line\"", "밑줄, 알약, 또는 패널 아래 점입니다. 패널을 가로로 밀면 옆 탭으로 넘어갑니다."],
+        ["dots", "boolean", "false", "탭이 두 개 이상이면 패널 아래에 페이지 점을 함께 그립니다."],
         ["fill", "boolean", "false", "탭이 폭을 나눠 채웁니다."],
         ["orientation", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "가로 줄이거나 세로 목록입니다. 세로면 ↑·↓로 옮깁니다."],
         ["label", "string", "", "스크린리더에 읽힐 탭 묶음 이름입니다."],

@@ -2361,22 +2361,37 @@ button.chip-label:hover {
   gap: var(--space-1);
 }
 
-.tabs.is-dots .tabs-panel {
+.tabs.is-dots .tabs-panel,
+.tabs:has(> .tabs-dots) > .tabs-panel {
   flex: 1;
   min-height: 0;
   touch-action: pan-y;
 }
 
-.tabs.is-dots .tabs-tab {
+.tabs.is-dots.is-single .tabs-list {
+  display: none;
+}
+
+.tabs-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.tabs.is-dots .tabs-tab,
+.tabs-dot {
   width: 6px;
   height: 6px;
   padding: 0;
+  border: 0;
   border-radius: var(--radius-pill);
   background: color-mix(in oklab, var(--color-fg-muted) 40%, transparent);
+  cursor: pointer;
   transition: width calc(var(--motion-duration-fast) * var(--motion-intensity)) var(--motion-easing-standard);
 }
 
-.tabs.is-dots .tabs-tab[aria-selected="true"] {
+.tabs.is-dots .tabs-tab[aria-selected="true"],
+.tabs-dot[aria-current="true"] {
   width: 16px;
   background: var(--color-fg-default);
 }
