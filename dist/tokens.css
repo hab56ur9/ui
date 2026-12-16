@@ -1056,6 +1056,7 @@
   --ring-inset: 2px;
   --material-surface-opacity: 1;
   --material-backdrop: none;
+  --chrome-bar: 40px;
   --chrome-inset: 0px;
   --chrome-radius: 0px;
   --chrome-divider: 1px;

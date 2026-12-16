@@ -138,6 +138,18 @@
         },
         "pager": {
           "type": "string"
+        },
+        "sizes": {
+          "type": "object",
+          "properties": {
+            "sidebar": {
+              "type": "number"
+            },
+            "inspector": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

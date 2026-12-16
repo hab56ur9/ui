@@ -215,6 +215,7 @@ export function specSchema(components) {
           actions: { type: "array", items: { type: "object", required: ["type"] } },
           toc: { type: "string" },
           pager: { type: "string" },
+          sizes: { type: "object", properties: { sidebar: { type: "number" }, inspector: { type: "number" } }, additionalProperties: false },
         },
         additionalProperties: false,
       },
@@ -351,7 +352,7 @@ export function buildHtml(spec, { module, lang = "en" }) {
       ${actionCodes.length ? `titleActions: h(Fragment, null, ${actionCodes.join(", ")}),` : ""}
       rail: nav.map((item) => ({ id: item.id, label: item.label, icon: item.icon, current: item.id === screen, onSelect: () => go(item.id) })),
       sidebar: Sidebar && h(Sidebar, { act, state }),
-      inspector,
+      inspector,${frame.sizes ? `\n      sizes: ${quote(frame.sizes)},` : ""}
     }, screenView)`;
   const names = [...new Set([...FRAME, ...used])].sort();
   const script = `import { ${names.join(", ")} } from ${quote(module)};

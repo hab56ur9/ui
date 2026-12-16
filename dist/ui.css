@@ -89,8 +89,15 @@ p {
 }
 
 [data-density="compact"] .chat-composer {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   margin: 0 var(--space-2) var(--space-2);
-  padding: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+}
+
+[data-density="compact"] .chat-composer textarea {
+  height: 1lh;
+  min-height: 0;
 }
 
 [data-density="compact"] .data-table th,
@@ -7655,7 +7662,7 @@ h3.doc-heading::before {
 .split-view-cell > * { min-width: 0; min-height: 0; }
 .split-view > .resize-handle { background: var(--color-border-default); }
 .split-view > .resize-handle:hover, .split-view > .resize-handle.is-dragging, .split-view > .resize-handle:focus-visible { background: var(--color-main-default); }
-.desktop { --desktop-bar: 40px; --desktop-status: 24px; --desktop-rail: 48px; --desktop-handle: 5px; display: grid; grid-template-rows: var(--desktop-bar) minmax(0, 1fr); background: var(--color-bg-surface); color: var(--color-fg-default); font-family: var(--font-family-sans); font-size: var(--font-size-body); position: relative; overflow: hidden; }
+.desktop { --desktop-bar: var(--chrome-bar); --desktop-status: 24px; --desktop-rail: 48px; --desktop-handle: 5px; display: grid; grid-template-rows: var(--desktop-bar) minmax(0, 1fr); background: var(--color-bg-surface); color: var(--color-fg-default); font-family: var(--font-family-sans); font-size: var(--font-size-body); position: relative; overflow: hidden; }
 .desktop.has-status { grid-template-rows: var(--desktop-bar) minmax(0, 1fr) var(--desktop-status); }
 .desktop.is-viewport { position: fixed; inset: 0; }
 .desktop.is-window { height: min(900px, calc(100vh - 180px)); min-height: 680px; border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-sheet); box-shadow: var(--elevation-overlay); }
@@ -7683,6 +7690,7 @@ h3.doc-heading::before {
 .desktop-side { margin: var(--chrome-inset) 0 var(--chrome-inset) var(--chrome-inset); padding: var(--chrome-inset); border: var(--chrome-outline) solid var(--color-border-default); border-right-width: max(var(--chrome-divider), var(--chrome-outline)); border-radius: var(--chrome-radius); background: color-mix(in oklab, color-mix(in oklab, var(--color-bg-raised) calc(var(--chrome-side-lift) * 100%), var(--color-bg-surface)) calc(var(--material-surface-opacity) * 100%), transparent); backdrop-filter: var(--material-backdrop); }
 .desktop-inspector { border-left: var(--chrome-divider) solid var(--color-border-default); }
 .desktop-main { min-width: 0; min-height: 0; display: grid; }
+.desktop-body:has(> .desktop-side) > .desktop-main .page { padding-left: calc(var(--layout-inset) - min(var(--chrome-inset), var(--layout-inset))); }
 .desktop-overlay { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; display: grid; }
 .desktop-overlay.is-modal { inset: 0; place-items: center; padding: var(--space-6); background: color-mix(in oklab, black 50%, transparent); backdrop-filter: blur(3px); }
 .desktop-overlay.is-modal > .viewer.is-inline { width: min(1360px, 100%); height: min(900px, 100%); }

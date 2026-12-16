@@ -188,6 +188,7 @@
   },
   "chrome": {
     "$description": "Window chrome around app content: the title bar and the side panels of a desktop shell.",
+    "bar": { "$type": "dimension", "$description": "Height of the title bar.", "$value": { "value": 40, "unit": "px" } },
     "inset": { "$type": "dimension", "$description": "Gap between a side panel and the window edge; above 0 the panel floats.", "$value": { "value": 0, "unit": "px" } },
     "radius": { "$type": "dimension", "$description": "Corner radius of a floating side panel.", "$value": { "value": 0, "unit": "px" } },
     "divider": { "$type": "dimension", "$description": "Width of the lines between the title bar, side panels and content.", "$value": { "value": 1, "unit": "px" } },
