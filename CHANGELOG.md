@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.3.0-alpha.15](https://github.com/hab56ur9/ui/compare/v0.3.0-alpha.14...v0.3.0-alpha.15) (2026-12-22)
+
+
+### Features
+
+* **blocks:** add an analysis report template ([1733a87](https://github.com/hab56ur9/ui/commit/1733a8711ed1ef49cd043415751dcf7f8a362fbe))
+* **board:** let a static widget fit its content and build spec h auto with it ([a545b37](https://github.com/hab56ur9/ui/commit/a545b37b8b321516bb6083be7481330cc677c2df))
+* **charts:** move colliding end labels apart and write values above bars ([8b4790d](https://github.com/hab56ur9/ui/commit/8b4790d9e98cf7b73aa8b6a8cd347cea9b1a953f))
+* **disclosure:** add a disclosure that folds its body under a title ([2e8b2e1](https://github.com/hab56ur9/ui/commit/2e8b2e1f8f7d3702668f83bc42041f4565f07517))
+* **infographic:** add flow, level and quadrant for slide infographics ([8a4b72d](https://github.com/hab56ur9/ui/commit/8a4b72d74778eb6f3f83b7a4f5962f33c9db218f))
+* **slides:** let a metric slide draw its values at heading size ([a3c5c9b](https://github.com/hab56ur9/ui/commit/a3c5c9b0575c0841985723ef304f57259785549e))
+* **spec:** let every widget hold tabs, and draw segment lines between glass pill tabs ([3ef56dd](https://github.com/hab56ur9/ui/commit/3ef56dd577b717aef63e46684390723023493ca9))
+* **styles:** drop the glass title bar for window controls in the side panel and shrink compact tabs ([37d8d18](https://github.com/hab56ur9/ui/commit/37d8d1854a1c72944e6cdf5c66cfc6048572bc0b))
+* **styles:** shrink glass chrome, single-line compact composer and spec sidebar width ([0cb3d1d](https://github.com/hab56ur9/ui/commit/0cb3d1d4fd3b5d5318662b2662c743925e2cccd6))
+* **styles:** tighten compact chat, tabs and tables and let a tabbed chat pane fill its widget ([c564ea6](https://github.com/hab56ur9/ui/commit/c564ea699c0cac35ac450c60e4418c09a564182e))
+* **tabs:** add page dots and swipe between tabs, and let spec widgets pick the tab look ([b72ce9c](https://github.com/hab56ur9/ui/commit/b72ce9c1536fb9d47c159e18161abed0c466e699))
+* **tabs:** show page dots under any panel with two or more tabs ([a3970a1](https://github.com/hab56ur9/ui/commit/a3970a163168712720e42ca86a84cf681fca4c86))
+* **tokens:** add a glass style with chrome tokens for a floating side panel and a blended title bar ([0802391](https://github.com/hab56ur9/ui/commit/0802391c05dc6245788f0cffe3254aad9d18ef85))
+* **tokens:** shrink type under compact density so dense tool screens show more text ([67b7b2f](https://github.com/hab56ur9/ui/commit/67b7b2f18fe57633aa3c63e75ea53d3c1c2c30fb))
+
+
+### Bug Fixes
+
+* **board:** let every tab page and code block fill its widget ([1b3ce05](https://github.com/hab56ur9/ui/commit/1b3ce050e51f8742b18a3a8435412b2b939dc387))
+* **charts:** keep category ticks apart when an edge label hangs inward ([f2667c1](https://github.com/hab56ur9/ui/commit/f2667c1a8705617133347b9a5f41906941d91f86))
+
 ## [0.3.0-alpha.14](https://github.com/hab56ur9/ui/compare/v0.3.0-alpha.13...v0.3.0-alpha.14) (2026-11-21)
 
 
