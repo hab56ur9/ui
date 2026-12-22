@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { Icon } from "../Icon";
 import type { Swatch } from "../types";
-import { clamp, type Scale } from "./scale";
+import { clamp, textWidth, type Scale } from "./scale";
 
 const paint = (value: string) => ({ "--c": value }) as CSSProperties;
 
@@ -88,14 +88,15 @@ export function YGrid({ ticks, y, left, right, format }: { ticks: number[]; y: S
   );
 }
 
-export function XAxis({ ticks, x, from, to, bottom, size, format }: { ticks: number[]; x: Scale; from: number; to: number; bottom: number; size: number; format: (t: number) => string }) {
+export function XAxis({ ticks, x, from, to, bottom, size, format, bounds }: { ticks: number[]; x: Scale; from: number; to: number; bottom: number; size: number; format: (t: number) => string; bounds?: [number, number] }) {
+  const [start, end] = bounds ?? [x(from), x(to)];
   return (
     <g className="chart-axis">
-      <line x1={x(from)} x2={x(to)} y1={bottom} y2={bottom} />
+      <line x1={start} x2={end} y1={bottom} y2={bottom} />
       {ticks.map((tick) => {
         const lines = format(tick).split("\n");
-        const half = Math.max(...lines.map((line) => line.length)) * size * 0.3;
-        const anchor = x(tick) - half < x(from) ? "start" : x(tick) + half > x(to) ? "end" : "middle";
+        const half = Math.max(...lines.map((line) => textWidth(line, size))) / 2;
+        const anchor = x(tick) - half < start ? "start" : x(tick) + half > end ? "end" : "middle";
         return (
           <text key={tick} x={x(tick)} y={bottom + size * 1.4} textAnchor={anchor}>
             {lines.map((line, i) => (

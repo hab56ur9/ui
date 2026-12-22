@@ -3989,6 +3989,11 @@ path[data-motion~="draw"] {
   font-weight: var(--font-weight-medium);
 }
 
+.chart-end-leader {
+  stroke: var(--c);
+  stroke-width: var(--chart-stroke-hairline);
+}
+
 .chart-crosshair {
   stroke: var(--color-chart-crosshair);
   stroke-width: var(--chart-stroke-hairline);
@@ -4013,6 +4018,12 @@ path[data-motion~="draw"] {
 
 .chart-bar.is-hover {
   opacity: 0.7;
+}
+
+.chart .chart-bar-label {
+  fill: var(--color-fg-default);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
 }
 
 .chart-cell {

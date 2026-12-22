@@ -2678,7 +2678,8 @@
                   "colorOf": {},
                   "format": {},
                   "title": {},
-                  "categories": {}
+                  "categories": {},
+                  "labels": {}
                 },
                 "required": [
                   "points"

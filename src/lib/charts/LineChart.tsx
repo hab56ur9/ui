@@ -6,6 +6,7 @@ import { useI18n } from "../i18n";
 import { Icon } from "../Icon";
 import type { Color, Format, Point } from "../types";
 import { Legend, Tooltip, XAxis, YGrid, paint, useScrub, type LegendItem } from "./parts";
+import { dodge } from "./dodge";
 import { categoryTicks, finite, linear, niceTicks, pathOf, textWidth, timeTicks } from "./scale";
 
 export type LineSeries = { name: string; points: Point[]; color?: Color; dashed?: boolean; area?: boolean; flagBreaches?: boolean };
@@ -40,6 +41,8 @@ export function LineChart(props: LineChartProps) {
 
 type Drawn = LineSeries & { paint: string; swatch: "line" | "dashed" };
 
+const END_LABEL_SHARE = 0.4;
+
 function LinePlot({ drawn, band, threshold, baseline, annotations = [], endLabels = true, format, title, categories, width, height, node }: LineChartProps & { drawn: Drawn[]; width: number; height: number; node: HTMLDivElement | null }) {
   const motion = useMotion();
   const svg = useRef<SVGSVGElement>(null);
@@ -56,11 +59,12 @@ function LinePlot({ drawn, band, threshold, baseline, annotations = [], endLabel
   const top = size * (annotations.length ? 2 : 1);
   const bottom = size * 2.2;
   const y = linear([yTicks[0], yTicks[yTicks.length - 1]], [height - bottom, top]);
-  const ends = drawn.map((s) => ({ s, y: y(last(s).v) })).sort((a, b) => a.y - b.y);
-  const collides = ends.some((end, i) => i > 0 && end.y - ends[i - 1].y < size * 1.3);
+  const labelGap = size * 1.3;
+  const labelRoom = Math.max(...drawn.map((s) => textWidth(endText(s), size))) + 16;
+  const labelled = endLabels && labelRoom <= width * END_LABEL_SHARE && drawn.length * labelGap <= height - bottom - top;
   const margin = {
     top,
-    right: endLabels && !collides ? Math.max(...drawn.map((s) => textWidth(endText(s), size))) + 16 : size,
+    right: labelled ? labelRoom : size,
     bottom,
     left: Math.max(...yTicks.map((t) => textWidth(f.axis(t), size))) + 12,
   };
@@ -74,14 +78,25 @@ function LinePlot({ drawn, band, threshold, baseline, annotations = [], endLabel
   const positions = times.map(x);
   const { index, handlers } = useScrub(svg, positions);
 
+  const labelY = labelled
+    ? dodge(
+        drawn.map((s) => ({ x: x(last(s).t), width: textWidth(endText(s), size) + 10, y: y(last(s).v) })),
+        labelGap,
+        [top, height - bottom],
+      )
+    : [];
+
   let labelEdge = -Infinity;
   const marks = annotations
     .filter(({ t }) => t >= t0 && t <= t1)
     .sort((a, b) => a.t - b.t)
     .map((mark) => {
-      const shown = x(mark.t) >= labelEdge;
-      if (shown) labelEdge = x(mark.t) + 4 + textWidth(mark.label, size) + size;
-      return { ...mark, shown };
+      const span = textWidth(mark.label, size);
+      const flipped = x(mark.t) + 4 + span > width;
+      const start = flipped ? x(mark.t) - 4 - span : x(mark.t) + 4;
+      const shown = start >= labelEdge;
+      if (shown) labelEdge = start + span + size;
+      return { ...mark, shown, flipped };
     });
 
   const active = index === null ? null : times[index];
@@ -108,7 +123,7 @@ function LinePlot({ drawn, band, threshold, baseline, annotations = [], endLabel
           <g className="chart-annotation" key={mark.t}>
             <line x1={x(mark.t)} x2={x(mark.t)} y1={margin.top - size * 0.4} y2={height - margin.bottom} />
             {mark.shown && (
-              <text x={x(mark.t) + 4} y={margin.top - size * 0.6}>
+              <text x={x(mark.t) + (mark.flipped ? -4 : 4)} y={margin.top - size * 0.6} textAnchor={mark.flipped ? "end" : "start"}>
                 {mark.label}
               </text>
             )}
@@ -137,17 +152,20 @@ function LinePlot({ drawn, band, threshold, baseline, annotations = [], endLabel
         {drawn
           .filter((s) => s.flagBreaches)
           .flatMap((s) => s.points.filter(({ v }) => breaching(v)).map(({ t, v }) => <circle key={`breach-${s.name}-${t}`} className="series-dot is-critical" cx={x(t)} cy={y(v)} />))}
-        {endLabels &&
-          !collides &&
-          ends.map(({ s, y: ey }) => (
-            <g key={`end-${s.name}`} data-motion={motion ? "settle" : undefined}>
-              <circle className="series-dot" cx={x(last(s).t)} cy={ey} style={paint(s.paint)} />
-              <text className="chart-end-label" x={x(last(s).t) + 10} y={ey} dominantBaseline="middle">
-                <tspan>{`${s.name} `}</tspan>
-                <tspan className="is-value">{f.value(last(s).v)}</tspan>
-              </text>
-            </g>
-          ))}
+        {labelled &&
+          drawn.map((s, k) => {
+            const end = { x: x(last(s).t), y: y(last(s).v) };
+            return (
+              <g key={`end-${s.name}`} data-motion={motion ? "settle" : undefined}>
+                {Math.abs(labelY[k] - end.y) > 1 && <line className="chart-end-leader" x1={end.x} y1={end.y} x2={end.x + 8} y2={labelY[k]} style={paint(s.paint)} />}
+                <circle className="series-dot" cx={end.x} cy={end.y} style={paint(s.paint)} />
+                <text className="chart-end-label" x={end.x + 10} y={labelY[k]} dominantBaseline="middle">
+                  <tspan>{`${s.name} `}</tspan>
+                  <tspan className="is-value">{f.value(last(s).v)}</tspan>
+                </text>
+              </g>
+            );
+          })}
         {active !== null && (
           <>
             <line className="chart-crosshair" x1={positions[index ?? 0]} x2={positions[index ?? 0]} y1={margin.top} y2={height - margin.bottom} />

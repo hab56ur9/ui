@@ -15,6 +15,7 @@ export type BarChartProps = {
   format?: Format;
   title?: string;
   categories?: string[];
+  labels?: boolean;
 };
 
 export function BarChart(props: BarChartProps) {
@@ -39,7 +40,8 @@ function BarPlot({ points, name = "", format, title, width, height, node, ...pro
   const left = Math.max(...yTicks.map((t) => textWidth(f.axis(t), size))) + 12;
   const band = (width - left - size) / points.length;
   const wrapped = Boolean(props.categories?.some((label) => textWidth(label, size) > band - size)) && band >= size * 3;
-  const margin = { top: size, right: size, bottom: size * (wrapped ? 3.4 : 2.2), left };
+  const labelled = Boolean(props.labels) && points.every(({ v }) => textWidth(f.value(v), size) <= band);
+  const margin = { top: size * (labelled ? 2.4 : 1), right: size, bottom: size * (wrapped ? 3.4 : 2.2), left };
   const x = (i: number) => margin.left + band * (i + 0.5);
   const y = linear([0, yTicks[yTicks.length - 1]], [height - margin.bottom, margin.top]);
   const barWidth = Math.max(1, Math.min(tokenPx(node, "--chart-bar-max", 24), band * 0.7));
@@ -75,10 +77,16 @@ function BarPlot({ points, name = "", format, title, width, height, node, ...pro
     <>
       <svg ref={svg} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title ?? ""}>
         <YGrid ticks={yTicks} y={y} left={margin.left} right={width - margin.right} format={f.axis} />
-        <XAxis ticks={axis.ticks} x={time} from={first} to={final} bottom={height - margin.bottom} size={size} format={axis.format} />
+        <XAxis ticks={axis.ticks} x={time} from={first} to={final} bottom={height - margin.bottom} size={size} format={axis.format} bounds={[margin.left, width - margin.right]} />
         {points.map((point, i) => (
           <path key={point.t} className={`chart-bar${index === i ? " is-hover" : ""}`} d={bar(point.v, i)} style={motion ? ({ ...paint(paintOf(point, i)), "--motion-order": i, "--motion-grow-from": "1 0", "--motion-grow-origin": "center bottom" } as CSSProperties) : paint(paintOf(point, i))} data-motion={motion ? "grow" : undefined} />
         ))}
+        {labelled &&
+          points.map((point, i) => (
+            <text key={`label-${point.t}`} className="chart-bar-label" x={x(i)} y={y(point.v) - size * 0.6} textAnchor="middle" data-motion={motion ? "settle" : undefined}>
+              {f.value(point.v)}
+            </text>
+          ))}
         <rect className="chart-overlay" x={margin.left} y={0} width={Math.max(0, width - margin.left - margin.right)} height={height} {...handlers} />
       </svg>
       <Tooltip state={tip} width={width} />

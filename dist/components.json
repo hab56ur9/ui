@@ -3411,6 +3411,12 @@
           "optional": true,
           "kind": "list",
           "type": "string[] | undefined"
+        },
+        {
+          "name": "labels",
+          "optional": true,
+          "kind": "boolean",
+          "type": "boolean | undefined"
         }
       ]
     },

@@ -71,7 +71,7 @@ Every exported component and its props are listed in https://hab56ur9.github.io/
 | Stat | label, value*, delta ({ change: ratio, goodWhenUp?, neutral?, label }; neutral for values such as spend whose rise is neither good nor bad), note (one line, cut with an ellipsis), trend (Point[]), color, size; a Stat alone fits a widget of h 1, and one with a note or delta needs h 2 |
 | Meter | label*, value*, max (100), target, format, status ("good" reads On track, "warning" At risk, "critical" Off track; the page decides the rule, for example warning when pacing drifts more than 10% from plan and critical when the projection overspends or underspends the budget beyond the page's tolerance; the status label and icon come with it, so note says something else, such as the projection), note; use it for budget spent, quota and goal progress; consecutive meters space themselves |
 | LineChart | series* ({ name, points, color?, dashed?, area?, flagBreaches? }[]), format ({ axis, value?, date? }), band, threshold ({ value, label, breach, direction?: "above" or "below" }; below for a floor such as a minimum CTR), baseline, annotations, endLabels, categories |
-| BarChart | points*, name, color, colorOf, format, categories |
+| BarChart | points*, name, color, colorOf, format, categories, labels (writes each value above its bar) |
 | Heatmap | rows*, columns*, values*, format* ({ value, column?, cell? }), labelEvery, ramp, zeroIsEmpty |
 | Sparkline | points*, color |
 | DataTable | columns* ({ label, numeric?, wrap?, width? }[]), rows* (cells are strings or { text?, content?, color?, swatch?, delta?, render? }), fit |
@@ -175,7 +175,7 @@ A guide, reference or how-to page uses the parts the documentation site is built
 - Series take color slots 1 to 8 in fixed order and keep their slot when filters change. A single series uses slot 1, in every chart that has one, and series of equal weight take slots in order.
 - Axis formats carry enough precision that ticks never repeat (1.25% and 1.30%, not 1.3% twice).
 - One y-axis per chart; compare different units by indexing to 100.
-- Two or more series get a legend, plus direct end labels while they do not collide.
+- Two or more series get a legend, plus direct end labels; labels that would collide move apart, and a narrow chart leaves them out.
 - One series that carries the story uses color "emphasis"; its comparison uses "de-emphasis".
 - Every chart widget offers a table view; tooltips list every series at the hovered date.
 - Status colors mean state only and always travel with a second cue: a Badge's dot plus its label is enough; Meter and alerts add an icon.
